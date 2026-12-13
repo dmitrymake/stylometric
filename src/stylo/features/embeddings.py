@@ -42,17 +42,34 @@ class EmbeddingBlock(FeatureBlock):
                  batch_size: int = 16, max_length: int = 256,
                  cache_dir: str | pathlib.Path = "data/emb_cache",
                  revision: Optional[str] = None,
-                 tokenizer_revision: Optional[str] = None):
+                 tokenizer_revision: Optional[str] = None,
+                 chunk_stride: Optional[int] = None,
+                 l2_normalize: bool = False,
+                 adapter_path: Optional[str] = None):
         if type(batch_size) is not int or batch_size <= 0:
             raise ValueError("embedding batch_size must be a positive integer")
         if type(max_length) is not int or max_length <= 0:
             raise ValueError("embedding max_length must be a positive integer")
+        if type(l2_normalize) is not bool:
+            raise ValueError("embedding l2_normalize must be a bool")
+        if chunk_stride is not None:
+            if type(chunk_stride) is not int or chunk_stride <= 0:
+                raise ValueError("embedding chunk_stride must be a positive integer or None")
+            if max_length < 4:
+                raise ValueError("embedding max_length must be >= 4 when chunk_stride is set")
+            if chunk_stride > max_length - 2:
+                raise ValueError(
+                    "embedding chunk_stride must not exceed max_length - 2"
+                )
         self.model_name = model_name
         self.batch_size = batch_size
         self.max_length = max_length
         self.cache_dir = pathlib.Path(cache_dir)
         self.revision = revision
         self.tokenizer_revision = revision if tokenizer_revision is None else tokenizer_revision
+        self.chunk_stride = chunk_stride
+        self.l2_normalize = l2_normalize
+        self.adapter_path = adapter_path
         self._tok = None
         self._model = None
         self._torch = None
@@ -66,13 +83,22 @@ class EmbeddingBlock(FeatureBlock):
     def __setstate__(self, state):
         # Old pickled models remain usable but their unbound disk cache is disabled.
         super().__setstate__(state)
-        defaults = {"revision": None, "tokenizer_revision": None, "_dimension": None}
+        defaults = {
+            "revision": None,
+            "tokenizer_revision": None,
+            "_dimension": None,
+            "chunk_stride": None,
+            "l2_normalize": False,
+            "adapter_path": None,
+        }
         for key, value in defaults.items():
             self.__dict__.setdefault(key, value)
             if isinstance(self.__dict__.get("_ctor_state"), dict):
                 self._ctor_state.setdefault(key, value)
 
     def _cache_enabled(self) -> bool:
+        if self.adapter_path is not None:
+            return False
         revisions = (self.revision, self.tokenizer_revision)
         return (
             not pathlib.Path(self.model_name).is_dir()
@@ -95,6 +121,14 @@ class EmbeddingBlock(FeatureBlock):
                 self.model_name, revision=self.tokenizer_revision
             )
             self._model = AutoModel.from_pretrained(self.model_name, revision=self.revision)
+            if self.adapter_path is not None:
+                try:
+                    from peft import PeftModel
+                except ImportError as exc:  # pragma: no cover
+                    raise ImportError(
+                        "Для adapter_path нужен пакет peft (pip install peft)."
+                    ) from exc
+                self._model = PeftModel.from_pretrained(self._model, self.adapter_path)
             self._model.eval()
             self._device = "cuda" if torch.cuda.is_available() else "cpu"
             self._model.to(self._device)
@@ -121,6 +155,11 @@ class EmbeddingBlock(FeatureBlock):
         if not self._cache_enabled():
             raise ValueError("embedding cache identity requires immutable commit revisions")
         self._ensure_model()
+        pooling = (
+            "attention_mask_mean_including_special_tokens.v1"
+            if self.chunk_stride is None and not self.l2_normalize
+            else "chunked_attention_mask_mean.v1"
+        )
         identity = {
             "schema": "stylo.embedding-cache.v2",
             "model_name": self.model_name,
@@ -128,12 +167,15 @@ class EmbeddingBlock(FeatureBlock):
             "tokenizer_revision": self.tokenizer_revision,
             "max_length": self.max_length,
             "batch_size": self.batch_size,
-            "pooling": "attention_mask_mean_including_special_tokens.v1",
+            "pooling": pooling,
             "dtype": "float32",
             "dimension": self._dimension,
             "runtime": self._runtime_identity(),
             "text": text,
         }
+        if self.chunk_stride is not None or self.l2_normalize:
+            identity["chunk_stride"] = self.chunk_stride
+            identity["l2_normalize"] = self.l2_normalize
         return hashlib.sha256(
             dumps_strict(identity, sort_keys=True).encode("utf-8")
         ).hexdigest()
@@ -183,18 +225,81 @@ class EmbeddingBlock(FeatureBlock):
             if temporary_path is not None:
                 temporary_path.unlink(missing_ok=True)
 
+    def _l2_rows(self, arr: np.ndarray) -> np.ndarray:
+        norms = np.linalg.norm(arr, axis=1, keepdims=True)
+        return arr / np.maximum(norms, 1e-12)
+
+    def _split_token_windows(self, raw_ids: List[int]) -> List[List[int]]:
+        n_special = 2
+        if hasattr(self._tok, "num_special_tokens_to_add"):
+            n_special = max(0, int(self._tok.num_special_tokens_to_add(pair=False)))
+        inner_max = max(1, self.max_length - n_special)
+        if len(raw_ids) <= inner_max:
+            windows = [raw_ids]
+        else:
+            windows = []
+            step = self.chunk_stride if self.chunk_stride is not None else inner_max
+            for pos in range(0, len(raw_ids), step):
+                windows.append(raw_ids[pos:pos + inner_max])
+                if pos + inner_max >= len(raw_ids):
+                    break
+        if hasattr(self._tok, "build_inputs_with_special_tokens"):
+            return [self._tok.build_inputs_with_special_tokens(w) for w in windows]
+        return windows
+
+    def _encode_token_windows(self, window_id_lists: List[List[int]]) -> np.ndarray:
+        torch = self._torch
+        pad_id = getattr(self._tok, "pad_token_id", 0)
+        if pad_id is None:
+            pad_id = 0
+        chunks_out: List[np.ndarray] = []
+        for start in range(0, len(window_id_lists), self.batch_size):
+            batch_ids = window_id_lists[start:start + self.batch_size]
+            max_t = max(len(seq) for seq in batch_ids)
+            input_ids = np.full((len(batch_ids), max_t), pad_id, dtype=np.int64)
+            attn_mask = np.zeros((len(batch_ids), max_t), dtype=np.int64)
+            for row_i, seq in enumerate(batch_ids):
+                input_ids[row_i, :len(seq)] = seq
+                attn_mask[row_i, :len(seq)] = 1
+            enc = {
+                "input_ids": torch.tensor(input_ids, dtype=torch.long, device=self._device),
+                "attention_mask": torch.tensor(attn_mask, dtype=torch.long, device=self._device),
+            }
+            with torch.no_grad():
+                out = self._model(**enc).last_hidden_state          # (B, T, H)
+            mask = enc["attention_mask"].unsqueeze(-1).float()       # (B, T, 1)
+            summed = (out * mask).sum(1)
+            counts = mask.sum(1).clamp(min=1e-9)
+            chunks_out.append((summed / counts).cpu().numpy())
+        return np.vstack(chunks_out)
+
     def _encode_batch(self, texts: List[str]) -> np.ndarray:
         self._ensure_model()
-        torch = self._torch
-        enc = self._tok(texts, padding=True, truncation=True,
-                        max_length=self.max_length, return_tensors="pt").to(self._device)
-        with torch.no_grad():
-            out = self._model(**enc).last_hidden_state          # (B, T, H)
-        mask = enc["attention_mask"].unsqueeze(-1).float()       # (B, T, 1)
-        summed = (out * mask).sum(1)
-        counts = mask.sum(1).clamp(min=1e-9)
-        mean = (summed / counts).cpu().numpy()
-        return mean
+        if self.chunk_stride is None:
+            torch = self._torch
+            enc = self._tok(texts, padding=True, truncation=True,
+                            max_length=self.max_length, return_tensors="pt").to(self._device)
+            with torch.no_grad():
+                out = self._model(**enc).last_hidden_state          # (B, T, H)
+            mask = enc["attention_mask"].unsqueeze(-1).float()       # (B, T, 1)
+            summed = (out * mask).sum(1)
+            counts = mask.sum(1).clamp(min=1e-9)
+            mean = (summed / counts).cpu().numpy()
+            return self._l2_rows(mean) if self.l2_normalize else mean
+
+        all_windows: List[List[int]] = []
+        doc_slices: List[tuple[int, int]] = []
+        for text in texts:
+            raw_ids = self._tok(text, add_special_tokens=False, truncation=False)["input_ids"]
+            windows = self._split_token_windows(list(raw_ids))
+            start = len(all_windows)
+            all_windows.extend(windows)
+            doc_slices.append((start, len(all_windows)))
+        win_vecs = self._encode_token_windows(all_windows)
+        if self.l2_normalize:
+            win_vecs = self._l2_rows(win_vecs)
+        pooled = np.vstack([win_vecs[s:e].mean(axis=0) for s, e in doc_slices])
+        return self._l2_rows(pooled) if self.l2_normalize else pooled
 
     def fit(self, texts, reps, groups=None):
         return self

@@ -8,8 +8,8 @@
     "src/stylo",
     "tests"
   ],
-  "release_python_file_count": 256,
-  "release_python_paths_sha256": "9856bde9493973818956a10df202061922369bcf01d06c51292bb073f6e965e4",
+  "release_python_file_count": 258,
+  "release_python_paths_sha256": "178e778069a6c82c8cc1514e8f29c217a9a2598526daa3ad27d9e38a1bf459f8",
   "required_release_files": [
     ".gitattributes",
     ".github/workflows/ci.yml",

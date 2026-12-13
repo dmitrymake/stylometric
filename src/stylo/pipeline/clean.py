@@ -11,6 +11,7 @@ import pathlib
 import re
 import shutil
 import tempfile
+import unicodedata
 from typing import List
 
 from joblib import Parallel, delayed
@@ -27,7 +28,16 @@ log = logging.getLogger("stylo.pipeline.clean")
 NER_CHUNK_SIZE = 100_000
 PER_MARK = "@"
 
-_DASH_RE = re.compile(r"[‐-―−﹘﹣－]")
+# Невидимые переносы/форматирующие символы (soft hyphen, ZWSP/ZWNJ/ZWJ/BOM) удаляем,
+# чтобы _GARBAGE_RE не превращал мягкий перенос в пробел внутри слова.
+_INVISIBLE_RE = re.compile(r"[\u00ad\u200b\u200c\u200d\ufeff]")
+# Неразрывные и типографские пробелы → обычный пробел до NER и токенизации.
+_UNICODE_SPACE_RE = re.compile(r"[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]")
+# Unicode-дефисы (U+2010 HYPHEN, U+2011 NON-BREAKING HYPHEN) → ASCII '-':
+# не должны превращаться в тире с пробелами и разрывать слова («какой‐то» → «какой-то»).
+_HYPHEN_RE = re.compile(r"[\u2010\u2011]")
+# Только настоящие тире и минусы (без U+2010/U+2011): ‒ – — ― − ﹘ ﹣ －
+_DASH_RE = re.compile(r"[\u2012\u2013\u2014\u2015\u2212\ufe58\ufe63\uff0d]")
 # Все виды двойных кавычек → прямая " : стиль кавычек — норма издания, не идиолект
 # автора, и без унификации он протекает в char/punctuation-признаки (след источника).
 # Одинарные ’‘‚‛ двусмысленны (апостроф/кавычка) и удаляются мусорным фильтром ниже.
@@ -57,7 +67,16 @@ def _depreform(text: str) -> str:
     return _FINAL_HARD.sub("", text.translate(_PREREFORM))
 
 
+def canonicalize_unicode(text: str) -> str:
+    """NFC + удаление невидимых переносов + унификация Unicode-пробелов и дефисов U+2010/U+2011."""
+    text = unicodedata.normalize("NFC", text)
+    text = _INVISIBLE_RE.sub("", text)
+    text = _UNICODE_SPACE_RE.sub(" ", text)
+    return _HYPHEN_RE.sub("-", text)
+
+
 def normalize_dashes(text: str) -> str:
+    text = _HYPHEN_RE.sub("-", text)
     text = _DASH_RE.sub("—", text)
     text = text.replace("--", "—")
     return re.sub(r"\s*—\s*", " — ", text)
@@ -101,6 +120,7 @@ def mask_names_with_config(text: str, cfg=None) -> str:
 
 def normalize(text: str, model: str, fallback: str | None) -> str:
     nlp = load_ner(model, fallback)
+    text = canonicalize_unicode(text)
     text = _WIKI_DIRT.sub(" ", text)     # снять остаточную вики-разметку до NER
     text = normalize_dashes(text)
     text = mask_names(text, nlp)

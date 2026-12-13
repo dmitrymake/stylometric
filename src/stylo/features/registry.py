@@ -92,6 +92,9 @@ def _build_one(name: str, fb, cfg, topic_strict: bool = False,
             cache_dir=cfg.get_path("paths.data", "data") + "/emb_cache",
             revision=fb.get("revision", None),
             tokenizer_revision=fb.get("tokenizer_revision", None),
+            chunk_stride=fb.get("chunk_stride", None),
+            l2_normalize=fb.get("l2_normalize", False),
+            adapter_path=fb.get("adapter_path", None),
         )
     raise KeyError(f"Неизвестный блок: {name}")
 
