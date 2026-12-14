@@ -12,6 +12,7 @@
   stylo fetch-classics       — докачка public-domain классиков
   stylo report               — собрать отчёт
   stylo case run|rank|report|dossier — паспорта исторических кейсов
+  stylo verse screen|guard   — проверка на стих и форму сырых текстов (по умолчанию без записи)
 
 Глобально: --config PATH, --set key=value (повторяемо).
 """
@@ -164,7 +165,104 @@ def main(argv: Optional[List[str]] = None) -> int:
     sp_invariance.add_argument("--seed", type=int, default=42)
     sp_invariance.add_argument("--out", default=None)
 
+    sp_verse = sub.add_parser(
+        "verse", help="Advisory verse/prose and form screening of raw texts"
+    )
+    verse_sub = sp_verse.add_subparsers(dest="verse_cmd", required=True)
+    sp_vs = verse_sub.add_parser("screen")
+    sp_vs.add_argument("paths", nargs="+")
+    sp_vs.add_argument(
+        "--fail-on",
+        action="append",
+        default=[],
+        choices=("verse", "mixed", "undetermined"),
+    )
+    sp_vs.add_argument("--out", default=None)
+    sp_vg = verse_sub.add_parser("guard")
+    sp_vg.add_argument("--target", required=True)
+    sp_vg.add_argument("--panel-root", required=True)
+    sp_vg.add_argument("--hypothesis", action="append", default=[])
+    sp_vg.add_argument("--min-candidates", type=int, default=2)
+    sp_vg.add_argument("--fail-on-abstain", action="store_true")
+    sp_vg.add_argument("--out", default=None)
+
     args = parser.parse_args(argv)
+    if args.cmd == "verse":
+        import pathlib
+        from .verse.errors import VerseContractError, VerseScreenError
+        from .verse.scan import guard_paths, screen_paths
+
+        def _validate_out_path(out_raw: str | None, protected_roots: list[str]) -> pathlib.Path | None:
+            if out_raw is None:
+                return None
+            out_path = pathlib.Path(out_raw)
+            if out_path.suffix.lower() == ".txt":
+                raise VerseContractError(
+                    f"--out must not write to a .txt file (risk of overwriting raw text): {out_path}"
+                )
+            out_resolved = out_path.resolve()
+            for raw_in in protected_roots:
+                in_resolved = pathlib.Path(raw_in).resolve()
+                if out_resolved == in_resolved or in_resolved in out_resolved.parents:
+                    raise VerseContractError(
+                        f"--out must not overwrite or reside inside input path {raw_in}: {out_path}"
+                    )
+            return out_path
+
+        if args.verse_cmd == "screen":
+            out_path = _validate_out_path(args.out, list(args.paths))
+            data = screen_paths(args.paths)
+            a0_count = sum(
+                1
+                for row in data["files"]
+                if "A0_no_line_structure" in row["screen"]["reasons"]
+            )
+            if a0_count:
+                logging.getLogger("stylo.cli").warning(
+                    "Обнаружено %d файл(ов) без строчной разметки (A0_no_line_structure); "
+                    "запускайте проверку на сыром корпусе до `stylo clean` (например, input/).",
+                    a0_count,
+                )
+            failed = sorted(
+                {row["screen"]["kind"] for row in data["files"]} & set(args.fail_on)
+            )
+        else:
+            out_path = _validate_out_path(args.out, [args.target, args.panel_root])
+            data = guard_paths(
+                args.target,
+                args.panel_root,
+                hypothesis=args.hypothesis,
+                min_candidates=args.min_candidates,
+            )
+            if "A0_no_line_structure" in data["target"]["screen"]["reasons"]:
+                logging.getLogger("stylo.cli").warning(
+                    "Целевой файл не имеет строчной разметки (A0_no_line_structure); "
+                    "запускайте проверку на сыром тексте до `stylo clean`."
+                )
+            panel_a0 = sum(
+                entry["a0_no_line_structure_count"] for entry in data["panel"].values()
+            )
+            if panel_a0:
+                logging.getLogger("stylo.cli").warning(
+                    "В панели обнаружено %d файл(ов) без строчной разметки (A0_no_line_structure).",
+                    panel_a0,
+                )
+            failed = (
+                ["abstain"]
+                if args.fail_on_abstain and data["decision"] == "abstain"
+                else []
+            )
+        rendered = dumps_strict(data, indent=2)
+        if out_path is not None:
+            dump_strict(data, out_path)
+        try:
+            print(rendered)
+        except BrokenPipeError:
+            pass
+        if failed:
+            raise VerseScreenError(f"verse {args.verse_cmd}: policy failed for {failed}")
+        return 0
+
     cfg = _cfg(args)
     if getattr(args, "candidate_author", None) is not None:
         cfg = with_overrides(cfg, {"deployment.candidate_authors": args.candidate_author})
@@ -344,7 +442,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         from .eval.final import run_final, format_final
         from .eval.provenance import assert_headline_write_allowed, safe_exploratory_dir
         from .domain.work_weighting import CHUNK_WEIGHTED_LEGACY, resolve_training_weighting
-        from .jsonio import dump_strict
         from .dataset import resolve_dataset
         weighting = resolve_training_weighting(cfg.get_path("evaluation.training_weighting"))
         ds = resolve_dataset(cfg, weighting,
