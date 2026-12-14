@@ -2,7 +2,7 @@
   "schema": "stylo.site_generation_provenance.v2",
   "generator": {
     "path": "scripts/gen-site-data.mjs",
-    "sha256": "fdb661a21b09eeee9592090c614b2b40e03d9c290fd244861e0bcb51bcf8bf75"
+    "sha256": "7219508c720db9e9eced19e9db7734eacc07d4d0da3bf5e0c0b67dc319e2bb19"
   },
   "sources": [
     {
@@ -12,6 +12,10 @@
     {
       "path": "docs/audit_genre_crossauthor.json",
       "sha256": "a62925f5814c3427698cd005c63db9ca7cd80d178d3593e1d8ce8a6e5957f86a"
+    },
+    {
+      "path": "docs/cases/ageev_cocaine.json",
+      "sha256": "94f4c195756412d6537c91f49c3240279733b4125c4293137167e633e81e949a"
     },
     {
       "path": "docs/cases/calibration_reference.json",
@@ -26,8 +30,16 @@
       "sha256": "4250eff6d3b8110ad6a2ae3c399645e30cf3f973896d3f427fb7244323f1fe5b"
     },
     {
+      "path": "docs/cases/ilfpetrov_prewar_solo.json",
+      "sha256": "3d4e3ffce6558100e0b10fbc393922bad96b770fe2fd8e9fd115ec7163110efc"
+    },
+    {
       "path": "docs/cases/kolokol_herzen_ogaryov.json",
       "sha256": "38e9b9aacefec081b09340f26e762965dbfdeda7d6452cbc5c090924f06aa168"
+    },
+    {
+      "path": "docs/cases/kolokol_openset_v2.json",
+      "sha256": "8f98f777c0a0030235e1d0fbae031900ccabb01acaa2a0d70c47185c61453181"
     },
     {
       "path": "docs/cases/nekrasov_panaeva.json",
@@ -36,6 +48,10 @@
     {
       "path": "docs/cases/nekrasov_panaeva_chapters.json",
       "sha256": "d23032f6a5cc826510222208a671922e985da4e1b3417ef4bfd10acdde513e7e"
+    },
+    {
+      "path": "docs/cases/oskolki_short_transfer.json",
+      "sha256": "93f383660d785ed4618220380a47c7c993a0346b8c88847ee037f84814f5197b"
     },
     {
       "path": "docs/cases/sovremennik.json",
@@ -128,6 +144,10 @@
     {
       "path": "docs/cases/taras_hardened/target_manifest.json",
       "sha256": "9d8bee20c6add053d434f56abe51443cb62bdb0da673a8a312b647d3193272da"
+    },
+    {
+      "path": "docs/cases/vremya_epokha_feasibility.json",
+      "sha256": "25226f1d0ebb854eb794c7d26e601fbb892cf78d9c8f7b92d72034a0b79763d5"
     },
     {
       "path": "docs/cases/work_balanced_audit/custom/kolokol_herzen_ogaryov.work_balanced.json",
@@ -409,7 +429,7 @@
   "outputs": [
     {
       "path": "site/src/generated/site-data.json",
-      "sha256": "cfc5ab794ebc0b20d37a1f0614982a3683db7c9e4dd728a971b3d2bf76f99e60"
+      "sha256": "8713adc7b75035f2ffead02d37f3c7d29173ac689296c8e45216f729eb65f9ab"
     },
     {
       "path": "site/public/measurement/topic-validity-aggregate.json",
@@ -437,7 +457,7 @@
     },
     {
       "path": "site/public/evidence/ilfpetrov.json",
-      "sha256": "12a6d816546c4499ce98d858eab0aa429b1abad6d6cbd9b7747345243dd0f0e3"
+      "sha256": "ddc68553979d0f5e89fcef32481edd25b7ca9613d3469aa55505b3ce1eb5631e"
     },
     {
       "path": "site/public/evidence/nikolai.json",
@@ -448,8 +468,12 @@
       "sha256": "36a445a0573e9133abcae8594e5d61070d56b0af97d7dfe8d1ce9d37ed8861ea"
     },
     {
+      "path": "site/public/evidence/ageev.json",
+      "sha256": "b747f8697b1ae7ac875921ac277b3eeced9e747f8edcae2cd9f8bcd5ee51545d"
+    },
+    {
       "path": "site/public/evidence/controls.json",
-      "sha256": "6ce148117ce6a70ea09b1723d5aa7f6a84b1646d89581f6282a5a93d40c7af09"
+      "sha256": "54581f38814bf85fbe1aba7aa09cf62b037acd3bd19ef44b81c8b9ad962acc0e"
     }
   ],
   "entries": [
@@ -669,11 +693,12 @@
     {
       "key": "ilfPetrov",
       "sources": [
+        "docs/cases/ilfpetrov_prewar_solo.json",
         "docs/disputed_ilfpetrov.json",
         "docs/ilf_vs_petrov.json",
         "docs/ilfpetrov_timeline.json"
       ],
-      "note": "соло-AUC + проекция + open-set таймлайн обеих книг дилогии + закрытое сравнение 4 подозреваемых"
+      "note": "соло-AUC + проекция + open-set таймлайн обеих книг дилогии + закрытое сравнение 4 подозреваемых + довоенная сольная проверка 1923–1932 и дифф 1928"
     },
     {
       "key": "cases",
@@ -735,15 +760,18 @@
         "docs/cases/chekhonte_15_micro.json",
         "docs/cases/dostoevsky_petersburg_chronicle.json",
         "docs/cases/kolokol_herzen_ogaryov.json",
+        "docs/cases/kolokol_openset_v2.json",
         "docs/cases/nekrasov_panaeva.json",
         "docs/cases/nekrasov_panaeva_chapters.json",
+        "docs/cases/oskolki_short_transfer.json",
         "docs/cases/sovremennik.json",
+        "docs/cases/vremya_epokha_feasibility.json",
         "docs/cases/work_balanced_audit/custom/kolokol_herzen_ogaryov.work_balanced.json",
         "docs/cases/work_balanced_audit/custom/nekrasov_panaeva.work_balanced.json",
         "docs/cases/work_balanced_audit/custom/sovremennik.work_balanced.json",
         "docs/cases/work_balanced_audit/summary.json"
       ],
-      "note": "post-audit метрический урок + карта режимов честного протокола"
+      "note": "post-audit метрический урок + карта режимов честного протокола + расширенные проверки Колокола, Осколков и Времени"
     },
     {
       "key": "tarasCase",
@@ -776,6 +804,13 @@
       "note": "Taras: historical hardened artifacts plus 2026-07-11 work-balanced and Delta full-refit adversarial audits"
     },
     {
+      "key": "ageevCase",
+      "sources": [
+        "docs/cases/ageev_cocaine.json"
+      ],
+      "note": "«Роман с кокаином» (1934): 8-авторская очищенная панель, конформный open-set, 18 блоков по 2500 слов vs «Паршивый народ» и pure-letter контроль"
+    },
+    {
       "key": "repro",
       "sources": [
         "docs/repro_gates.json"
@@ -787,12 +822,16 @@
       "sources": [
         "docs/attrib_downsample.json",
         "docs/audit_genre_crossauthor.json",
+        "docs/cases/ageev_cocaine.json",
         "docs/cases/calibration_reference.json",
         "docs/cases/chekhonte_15_micro.json",
         "docs/cases/dostoevsky_petersburg_chronicle.json",
+        "docs/cases/ilfpetrov_prewar_solo.json",
         "docs/cases/kolokol_herzen_ogaryov.json",
+        "docs/cases/kolokol_openset_v2.json",
         "docs/cases/nekrasov_panaeva.json",
         "docs/cases/nekrasov_panaeva_chapters.json",
+        "docs/cases/oskolki_short_transfer.json",
         "docs/cases/sovremennik.json",
         "docs/cases/taras_hardened/passports/taras_bulba_additions_loose_extended_fw_2000.passport.json",
         "docs/cases/taras_hardened/passports/taras_bulba_additions_loose_fw_2000.passport.json",
@@ -816,6 +855,7 @@
         "docs/cases/taras_hardened/reports/delta_replication.json",
         "docs/cases/taras_hardened/reports/extraction_audit.json",
         "docs/cases/taras_hardened/target_manifest.json",
+        "docs/cases/vremya_epokha_feasibility.json",
         "docs/cases/work_balanced_audit/custom/kolokol_herzen_ogaryov.work_balanced.json",
         "docs/cases/work_balanced_audit/custom/nekrasov_panaeva.work_balanced.json",
         "docs/cases/work_balanced_audit/custom/sovremennik.work_balanced.json",

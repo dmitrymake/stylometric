@@ -35,6 +35,7 @@
     "site/index.html",
     "site/package-lock.json",
     "site/package.json",
+    "site/public/evidence/ageev.json",
     "site/public/evidence/controls.json",
     "site/public/evidence/hohol.json",
     "site/public/evidence/ilfpetrov.json",
@@ -44,6 +45,7 @@
     "site/public/measurement/topic-validity-paired-summary.json",
     "site/scripts/check-no-undef.mjs",
     "site/scripts/check-render.mjs",
+    "site/scripts/prerender.mjs",
     "site/src/App.jsx",
     "site/src/generated/manifest.json",
     "src/stylo/resources/authors.json",
@@ -61,8 +63,8 @@
     "research/governance/status_ledger.json": "0a90df62e7b1eb842c5fcff6838052e08a348f65dd5c7cb4d38e241078e0e389",
     "scripts/check-provenance.mjs": "d6ef67d135c9504829919ed2546af7503f16eb04aeb57644a2964dc0284d84dc",
     "scripts/check_release_hygiene.py": "69534811b444999cedfbebb840f66fc9b72ad0609dc5cf3c4ccbea2d2d2284e5",
-    "scripts/gen-site-data.mjs": "fdb661a21b09eeee9592090c614b2b40e03d9c290fd244861e0bcb51bcf8bf75",
-    "site/src/generated/manifest.json": "8427db57b11e259077bff7c77edd0aa65d85be3387ab1cc0cd5043fe4f689e90",
+    "scripts/gen-site-data.mjs": "7219508c720db9e9eced19e9db7734eacc07d4d0da3bf5e0c0b67dc319e2bb19",
+    "site/src/generated/manifest.json": "7c6c56dce73e72ec04958e3baeb4d9543b09ef2e9c11fc71bfcf9df9cfcb38f1",
     "tests/fixtures/work_balanced_ablation_goldens_v1.json": "c66e63e7e8af36b03b6aaa28f3d8cb23b71ef8e7a433ddd0c85322463b993a25"
   }
 }

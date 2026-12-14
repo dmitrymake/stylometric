@@ -15,6 +15,8 @@ uv pip install --constraint requirements.lock -e ".[dev]"
 ```
 
 Модель spaCy устанавливается отдельно. Git для работы установленного пакета не требуется.
+Для запуска на **Google Colab** (вручную в ноутбуке или автоматически через LLM-агента с `google-colab-cli`)
+см. [инструкцию по Colab](docs/colab_guide.md).
 
 ## Анализ текста
 

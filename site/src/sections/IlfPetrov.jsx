@@ -2,13 +2,14 @@ import ArticleContents from "../components/ArticleContents.jsx";
 import { EditorialPanel, EditorialMetric, EditorialFigure, EditorialBar, AnomalyGlyph } from "@dmitrymake/rk-ui";
 import AuthorshipTimeline from "../components/AuthorshipTimeline.jsx";
 import Sources from "../components/Sources.jsx";
-import { fmtPct, fmtScore, fmtZ, fmtInt } from "../format.js";
+import { fmtPct, fmtScore, fmtZ, fmtInt, fmtP } from "../format.js";
 import { ILF_PETROV, CASES, RIGOR } from "../segdata.js";
 
 const D = ILF_PETROV.dvenadtsat;
 const GOLD = ILF_PETROV.gold;
 const H = ILF_PETROV.heterogeneity;
 const SOLO = ILF_PETROV.solo;
+const PREWAR = ILF_PETROV.prewarSolo;
 const BG = CASES.bulgakov;
 
 // Вопрос 1 (оба романа вне обучения): главный вопрос — не Булгаков ли.
@@ -53,7 +54,8 @@ export default function IlfPetrov() {
             ["ilfpetrov-section-1", "К какому профилю ближе «12 стульев»?"],
             ["ilfpetrov-section-2", "Та же проверка на обеих книгах"],
             ["ilfpetrov-section-3", "Карта ближайших профилей"],
-            ["ilfpetrov-section-4", "Где Ильф, а где Петров?"]
+            ["ilfpetrov-section-4", "Где Ильф, а где Петров?"],
+            ["ilfpetrov-section-5", "Довоенные сольные тексты (1923–1932) и редакция 1928 года"]
           ]} />
 
 
@@ -299,10 +301,130 @@ export default function IlfPetrov() {
           </div>
         </div>
 
+        <hr className="rule reveal" />
+
+        {/* ── Обновление: одножанровая довоенная сольная проза (1923–1932) и дифф редакции 1928 г. ── */}
+        <div className="module reveal flow">
+          <p className="eyebrow" style={{ color: "var(--icon-blue)" }}>Новая проверка · выровненный регистр 1923–1932</p>
+          <h2 id="ilfpetrov-section-5" style={{ marginTop: 0 }}>Довоенные сольные тексты и редакция 1928 года</h2>
+          <p className="prose muted">
+            Чтобы снять жанровый конфаунд «записные книжки против военных очерков», собрана
+            одножанровая довоенная сатира каждого соавтора:{" "}
+            <strong style={{ color: "var(--text)" }}>{fmtInt(PREWAR.ilfWorks)} фельетона Ильфа</strong>{" "}
+            (1923–1929, {fmtInt(PREWAR.ilfWords)} слов) и{" "}
+            <strong style={{ color: "var(--text)" }}>{fmtInt(PREWAR.petrovWorks)} довоенных сатирических текстов Петрова</strong>{" "}
+            (1925–1932, {fmtInt(PREWAR.petrovWords)} слов). Все пересечения по 8-граммам с романами
+            ({fmtInt(PREWAR.purgedOverlap)}) удалены до обучения; именованные сущности заменены на <code>[ENT]</code>.
+          </p>
+
+          <div className="grid cols-2 reveal">
+            <EditorialMetric
+              label="Ильф vs Петров (служебные слова)"
+              value={fmtScore(PREWAR.lobo.E1_fw_only.macro_recall, 3)}
+              accent="var(--gold)"
+              hint={`LOBO, p = ${fmtP(PREWAR.lobo.E1_fw_only.perm_p)}; на чистых буквах — ${fmtScore(PREWAR.loboLetters.E1_fw_only.macro_recall, 3)}`}
+            />
+            <EditorialMetric
+              label="Ильф vs Петров (CLR / ансамбль)"
+              value={`${fmtScore(PREWAR.lobo.E3_clr_whiten.macro_recall, 3)} / ${fmtScore(PREWAR.lobo.E5_classic_ens.macro_recall, 3)}`}
+              accent="var(--icon-blue)"
+              hint={`равнодлинные 400w окна CLR ${fmtScore(PREWAR.lobo400w.E3_clr_whiten.macro_recall, 3)} vs длина ${fmtScore(PREWAR.lenOnlyRecall, 3)}`}
+            />
+            <EditorialMetric
+              label="27 глав «12 стульев» (только сольные якоря)"
+              value={`${fmtInt(PREWAR.pureSolo3Way.chapter_27_winners_masked.E5_classic_ens.ilf_solo)} Ильф · ${fmtInt(PREWAR.pureSolo3Way.chapter_27_winners_masked.E5_classic_ens.petrov_solo)} Петров · ${fmtInt(PREWAR.pureSolo3Way.chapter_27_winners_masked.E5_classic_ens.bulgakov_feuilleton)} Булгаков`}
+              accent="var(--success)"
+              hint="3-сторонняя модель 1922–1932 без совместных текстов дуэта в обучении (E5)"
+            />
+            <EditorialMetric
+              label="Справедливая 6-авторская сатира (27 глав)"
+              value={`${fmtInt(PREWAR.fairFiction.chapter_27_winners_masked.E5_classic_ens.ilf_petrov_fiction)}/27 дуэт · ${fmtInt(PREWAR.fairFiction.chapter_27_winners_masked.E5_classic_ens.bulgakov_fiction)} Булгаков`}
+              accent="var(--gold)"
+              hint={`LOBO E5 ${fmtScore(PREWAR.fairFiction.lobo_masked.E5_classic_ens.macro_recall, 3)}; отложенный open-set FPR ${fmtInt(PREWAR.fairFiction.neg_holdout_author_disjoint_fpr_a005.fp)}/${fmtInt(PREWAR.fairFiction.neg_holdout_author_disjoint_fpr_a005.total)}`}
+            />
+          </div>
+
+          <EditorialFigure
+            label="Таблица 2"
+            caption="Довоенная сольная разделимость Ильфа и Петрова в одном регистре и проекция дилогии на чистые сольные руки (поисковая проверка с [ENT]-маской и контролем длины и пунктуации)."
+          >
+            <div className="table-scroll" tabIndex={0} role="region" aria-label="Довоенные сольные проверки Ильфа и Петрова">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Проверка</th>
+                    <th scope="col">Служебные слова</th>
+                    <th scope="col">Cosine-Delta</th>
+                    <th scope="col">CLR-Whiten</th>
+                    <th scope="col">Ансамбль E5</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Сольные Ильф (43) vs Петров (30), полные тексты</th>
+                    <td className="mono">{fmtScore(PREWAR.lobo.E1_fw_only.macro_recall, 3)}</td>
+                    <td className="mono">{fmtScore(PREWAR.lobo.E2_delta_cos.macro_recall, 3)}</td>
+                    <td className="mono">{fmtScore(PREWAR.lobo.E3_clr_whiten.macro_recall, 3)}</td>
+                    <td className="mono">{fmtScore(PREWAR.lobo.E5_classic_ens.macro_recall, 3)}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Контроль длины: равные окна 400 слов (одна длина: {fmtScore(PREWAR.lenOnlyRecall, 3)})</th>
+                    <td className="mono">{fmtScore(PREWAR.lobo400w.E1_fw_only.macro_recall, 3)}</td>
+                    <td className="mono">{fmtScore(PREWAR.lobo400w.E2_delta_cos.macro_recall, 3)}</td>
+                    <td className="mono">{fmtScore(PREWAR.lobo400w.E3_clr_whiten.macro_recall, 3)}</td>
+                    <td className="mono">{fmtScore(PREWAR.lobo400w.E5_classic_ens.macro_recall, 3)}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Контроль типографики: чистые буквы без пунктуации</th>
+                    <td className="mono">{fmtScore(PREWAR.loboLetters.E1_fw_only.macro_recall, 3)}</td>
+                    <td className="mono">{fmtScore(PREWAR.loboLetters.E2_delta_cos.macro_recall, 3)}</td>
+                    <td className="mono">{fmtScore(PREWAR.loboLetters.E3_clr_whiten.macro_recall, 3)}</td>
+                    <td className="mono">{fmtScore(PREWAR.loboLetters.E5_classic_ens.macro_recall, 3)}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">27 глав в 3-сторонней чисто сольной панели (Ильф / Петров / Булгаков)</th>
+                    <td className="mono">{PREWAR.pureSolo3Way.chapter_27_winners_masked.E1_fw_only.ilf_solo} / {PREWAR.pureSolo3Way.chapter_27_winners_masked.E1_fw_only.petrov_solo} / {PREWAR.pureSolo3Way.chapter_27_winners_masked.E1_fw_only.bulgakov_feuilleton}</td>
+                    <td className="mono">{PREWAR.pureSolo3Way.chapter_27_winners_masked.E2_delta_cos.ilf_solo} / {PREWAR.pureSolo3Way.chapter_27_winners_masked.E2_delta_cos.petrov_solo} / {PREWAR.pureSolo3Way.chapter_27_winners_masked.E2_delta_cos.bulgakov_feuilleton}</td>
+                    <td className="mono">{PREWAR.pureSolo3Way.chapter_27_winners_masked.E3_clr_whiten.ilf_solo} / {PREWAR.pureSolo3Way.chapter_27_winners_masked.E3_clr_whiten.petrov_solo} / {PREWAR.pureSolo3Way.chapter_27_winners_masked.E3_clr_whiten.bulgakov_feuilleton}</td>
+                    <td className="mono">{PREWAR.pureSolo3Way.chapter_27_winners_masked.E5_classic_ens.ilf_solo} / {PREWAR.pureSolo3Way.chapter_27_winners_masked.E5_classic_ens.petrov_solo} / {PREWAR.pureSolo3Way.chapter_27_winners_masked.E5_classic_ens.bulgakov_feuilleton}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </EditorialFigure>
+
+          <p className="prose">
+            Сольные руки Ильфа и Петрова в одном довоенном сатирическом жанре действительно
+            различаются — и этот сигнал не сводится ни к длине текста, ни к пунктуации издания.
+            При этом в обоих совместных романах их служебные слова сбалансированы вплотную к
+            нулю (канон «12 стульев»: {PREWAR.fwBalance["12chairs_canonical"].ilf_solo} против{" "}
+            +{PREWAR.fwBalance["12chairs_canonical"].petrov_solo}), а конформный open-set
+            воздерживается от выбора одного соавтора (p ={" "}
+            {fmtScore(PREWAR.conformal.targets[1].p_conformal, 3)}–{fmtScore(PREWAR.conformal.targets[2].p_conformal, 3)}).
+            В 3-стороннем тесте без единого совместного текста дуэта Булгаков уходит в глубокий минус
+            ({fmtScore(PREWAR.pureSolo3Way.whole_novels_E5["12chairs_canonical"].bulgakov_feuilleton, 2)} против{" "}
+            +{fmtScore(PREWAR.pureSolo3Way.whole_novels_E5["12chairs_canonical"].ilf_solo, 2)} у Ильфа и{" "}
+            +{fmtScore(PREWAR.pureSolo3Way.whole_novels_E5["12chairs_canonical"].petrov_solo, 2)} у Петрова),
+            а 27 глав делятся почти поровну между двумя соавторами при нуле у Булгакова.
+          </p>
+          <p className="note">
+            Отдельно проверена журнальная редакция «12 стульев» 1928 года («30 дней»,{" "}
+            {fmtInt(PREWAR.targets[0].words)} слов против {fmtInt(PREWAR.targets[1].words)} в каноне):
+            абзацный дифф выделил {fmtInt(PREWAR.diff1928.n_cut_paragraphs)} сокращённых или переписанных
+            абзацев ({fmtInt(PREWAR.diff1928.cut_words)} слов, {fmtInt(PREWAR.diff1928.n_cut_500w_windows)} окон по 500 слов).
+            На справедливой 6-авторской панели ни одно окно не уходит к Булгакову:{" "}
+            {fmtInt(PREWAR.diff1928.cut_500w_winners_E5_masked.bulgakov_fiction)}/{fmtInt(PREWAR.diff1928.n_cut_500w_windows)} по E5 и{" "}
+            {fmtInt(PREWAR.diff1928.cut_500w_winners_SVM_masked.bulgakov_fiction)}/{fmtInt(PREWAR.diff1928.n_cut_500w_windows)} по SVM
+            (основные попадания делят Ильф–Петров — {fmtInt(PREWAR.diff1928.cut_500w_winners_E5_masked.ilf_petrov_fiction)} и близкий по одесской сатире Бабель —{" "}
+            {fmtInt(PREWAR.diff1928.cut_500w_winners_E5_masked.babel)}). Никакого «скрытого булгаковского слоя» в редакции 1928 года не обнаружено.
+          </p>
+        </div>
+
         <p className="verdict reveal">
-          В этих сравнениях обе книги ближе к профилю дуэта, чем к профилю Булгакова.
-          Проверка неоднородности не позволяет разделить страницы дилогии между Ильфом и Петровым;
-          сама по себе она не устанавливает число соавторов.
+          В этих сравнениях обе книги ближе к профилю дуэта, чем к профилю Булгакова — в том числе
+          в проверке на чисто сольных довоенных текстах и на вырезанных фрагментах редакции 1928 года.
+          Сольные руки Ильфа и Петрова в одном сатирическом регистре различимы, но в совместных романах
+          они слиты в равноправный дуэт: раздать страницы дилогии одному из соавторов нельзя.
         </p>
 
         <Sources

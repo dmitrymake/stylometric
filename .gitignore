@@ -119,3 +119,4 @@ scripts/check-paper-numbers.mjs
 *.md
 !/README.md
 !/AGENTS.md
+!/docs/colab_guide.md

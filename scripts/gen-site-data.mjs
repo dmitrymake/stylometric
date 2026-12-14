@@ -741,9 +741,10 @@ track(
   "отделимость книг + спайк-кривая скрытого позитива + runNoise + pairwise-AV z=−5.26"
 );
 
-// ── Ильф и Петров: соло-различимость + open-set таймлайн «12 стульев» — ilf_vs_petrov.json + ilfpetrov_timeline.json ──
+// ── Ильф и Петров: соло-различимость + open-set таймлайн «12 стульев» — ilf_vs_petrov.json + ilfpetrov_timeline.json + cases/ilfpetrov_prewar_solo.json ──
 const ivp = load("ilf_vs_petrov.json");
 const ipTlAll = load("ilfpetrov_timeline.json");
+const ipPrewar = load("cases/ilfpetrov_prewar_solo.json");
 const ipTl = ipTlAll["двенадцать_стульев"];
 const ipGold = ipTlAll["золотой_телёнок"];
 // закрытое сравнение только 4 подозреваемых (дуэт/Булгаков/Катаев/Олеша) — docs/disputed_ilfpetrov.json
@@ -759,6 +760,23 @@ const ilfPetrov = {
     // проекция спорных романов на ось Ильф/Петров: доля чанков, отнесённых к Петрову
     projP12: +ivp.projection["12 стульев"].frac_petrov_chunks.toFixed(2),
     projPgt: +ivp.projection["Золотой телёнок"].frac_petrov_chunks.toFixed(2),
+  },
+  prewarSolo: {
+    ilfWorks: ipPrewar.meta.solo_counts.ilf_solo_1923_1929.works,
+    ilfWords: ipPrewar.meta.solo_counts.ilf_solo_1923_1929.words,
+    petrovWorks: ipPrewar.meta.solo_counts.petrov_solo_1925_1932.works,
+    petrovWords: ipPrewar.meta.solo_counts.petrov_solo_1925_1932.words,
+    purgedOverlap: ipPrewar.meta.purged_8gram_hits,
+    lenOnlyRecall: ipPrewar.same_register_solo.length_only_loo_macro_recall,
+    lobo: ipPrewar.same_register_solo.lobo_masked,
+    lobo400w: ipPrewar.same_register_solo.lobo_length_matched_400w_masked,
+    loboLetters: ipPrewar.same_register_solo.lobo_pure_letters,
+    fwBalance: ipPrewar.same_register_solo.novels_fw_balance,
+    conformal: ipPrewar.same_register_solo.novels_conformal_open_set,
+    pureSolo3Way: ipPrewar.pure_solo_3way_1922_1932,
+    fairFiction: ipPrewar.fair_fiction_6author,
+    diff1928: ipPrewar.edition_1928_vs_canon_diff,
+    targets: ipPrewar.meta.targets,
   },
   dvenadtsat: {
     nChunks: ipTl.n_chunks, foreign: ipTl.foreign, ipShare: ipTl.ip_share, bulgakovShare: ipTl.bulgakov_share,
@@ -778,11 +796,12 @@ const ilfPetrov = {
 track(
   "ilfPetrov",
   [
+    "docs/cases/ilfpetrov_prewar_solo.json",
     "docs/disputed_ilfpetrov.json",
     "docs/ilf_vs_petrov.json",
     "docs/ilfpetrov_timeline.json",
   ],
-  "соло-AUC + проекция + open-set таймлайн обеих книг дилогии + закрытое сравнение 4 подозреваемых"
+  "соло-AUC + проекция + open-set таймлайн обеих книг дилогии + закрытое сравнение 4 подозреваемых + довоенная сольная проверка 1923–1932 и дифф 1928"
 );
 
 // ── казусы авторства на чистом dependency — cases_attribution + more_cases + grin_control + hyp_tests ──
@@ -1031,6 +1050,9 @@ track("nikolaiCats", ["docs/nikolai_cats.json"], "доля окон одиозн
 
 // ── чистота: ни одно обязательное число не должно быть null ──
 // ── Честный протокол: метрический урок + карта режимов (где метод делит руки, где честно отказывает) ──
+const kolV2 = load("cases/kolokol_openset_v2.json");
+const oskTransfer = load("cases/oskolki_short_transfer.json");
+const vremyaFeas = load("cases/vremya_epokha_feasibility.json");
 const kol = load("cases/kolokol_herzen_ogaryov.json");
 const sov = load("cases/sovremennik.json");
 const nek = load("cases/nekrasov_panaeva.json");
@@ -1108,6 +1130,33 @@ const limits = {
       perm: chekhonteWorkAudit.permutation_p,
       status: chekhonteWorkAudit.status },
   ],
+  // (5) расширенные поисковые проверки (2026-12): очищенный «Колокол», короткие «Осколки» 300w и редакция «Времени»/«Эпохи»
+  extended: {
+    kolokolV2: {
+      nHerzen: kolV2.meta.n_herzen,
+      nHerzenEra: kolV2.meta.n_herzen_era_1857_1867,
+      nOgaryov: kolV2.meta.n_ogaryov,
+      purgedOverlap: kolV2.meta.purged_8gram_overlaps,
+      nCalAuthors: kolV2.meta.open_set_author_disjoint.cal_authors.length,
+      nCalWorks: kolV2.open_set_conformal.n_cal_unk,
+      negFpr: kolV2.open_set_conformal.neg_holdout_author_disjoint_fpr_a005,
+      loboFull: kolV2.lobo_full_masked,
+      loboLetters: kolV2.lobo_pure_letters,
+      loboEra: kolV2.lobo_era_matched_1857_1867,
+      screened: kolV2.open_set_conformal.key_screened_articles,
+    },
+    oskolkiShort: {
+      anchorCounts: oskTransfer.meta.anchor_counts,
+      windowWords: oskTransfer.meta.window_words,
+      positions: oskTransfer.multi_position_300w_masked,
+      openSetNCal: oskTransfer.open_set_author_disjoint_N2.n_cal_unknowns,
+    },
+    vremyaEpokha: {
+      panelCounts: vremyaFeas.meta.panel_counts,
+      lobo: vremyaFeas.lobo_masked,
+      openSet: vremyaFeas.open_set_author_disjoint,
+    },
+  },
 };
 track(
   "limits",
@@ -1116,15 +1165,18 @@ track(
     "docs/cases/chekhonte_15_micro.json",
     "docs/cases/dostoevsky_petersburg_chronicle.json",
     "docs/cases/kolokol_herzen_ogaryov.json",
+    "docs/cases/kolokol_openset_v2.json",
     "docs/cases/nekrasov_panaeva.json",
     "docs/cases/nekrasov_panaeva_chapters.json",
+    "docs/cases/oskolki_short_transfer.json",
     "docs/cases/sovremennik.json",
+    "docs/cases/vremya_epokha_feasibility.json",
     "docs/cases/work_balanced_audit/custom/kolokol_herzen_ogaryov.work_balanced.json",
     "docs/cases/work_balanced_audit/custom/nekrasov_panaeva.work_balanced.json",
     "docs/cases/work_balanced_audit/custom/sovremennik.work_balanced.json",
     "docs/cases/work_balanced_audit/summary.json",
   ],
-  "post-audit метрический урок + карта режимов честного протокола"
+  "post-audit метрический урок + карта режимов честного протокола + расширенные проверки Колокола, Осколков и Времени"
 );
 
 // ── Taras Bulba hardened case: паспорта gate-first слоя ──
@@ -1266,6 +1318,35 @@ track(
   "Taras: historical hardened artifacts plus 2026-07-11 work-balanced and Delta full-refit adversarial audits"
 );
 
+// ── Ageev / «Роман с кокаином» (1934): М. Агеев (Марк Леви) vs В. Набоков — docs/cases/ageev_cocaine.json ──
+const ageevSrc = load("cases/ageev_cocaine.json");
+const ageevCase = {
+  title: ageevSrc.title,
+  hypothesis: ageevSrc.hypothesis,
+  verdict: ageevSrc.verdict,
+  cocaineWords: ageevSrc.meta.cocaine_full_words,
+  cocaineSha: ageevSrc.meta.cocaine_full_sha256,
+  parshivyWords: ageevSrc.meta.parshivy_narod_words,
+  parshivySha: ageevSrc.meta.parshivy_narod_sha256,
+  nPanelWorks: ageevSrc.meta.n_panel_works,
+  antiLeakHits: ageevSrc.meta.anti_leakage_8gram_hits,
+  panelCounts: ageevSrc.meta.panel_counts,
+  parts: ageevSrc.meta.cocaine_parts,
+  openSet: ageevSrc.meta.open_set_author_disjoint,
+  lobo: ageevSrc.emigre_panel_c1.lobo_masked,
+  conformal: ageevSrc.emigre_panel_c1.conformal_E5,
+  lm2500: ageevSrc.length_matched_2500w_c2b,
+  byPartClr: ageevSrc.by_part_clr,
+  homogeneity: ageevSrc.homogeneity_c3,
+  caveats: ageevSrc.caveats,
+  sources: ageevSrc.sources,
+};
+track(
+  "ageevCase",
+  ["docs/cases/ageev_cocaine.json"],
+  "«Роман с кокаином» (1934): 8-авторская очищенная панель, конформный open-set, 18 блоков по 2500 слов vs «Паршивый народ» и pure-letter контроль"
+);
+
 // ── воспроизводимость gate-кейсов: перепрогон бит-в-бит — docs/repro_gates.json ──
 const rg = load("repro_gates.json");
 const rgLongest = rg.gates.slice().sort((a, b) => b.seconds - a.seconds)[0];
@@ -1276,7 +1357,7 @@ const repro = {
 };
 track("repro", ["docs/repro_gates.json"], "перепрогон gate-кейсов бит-в-бит + самый долгий gate");
 
-const data = { corpus, headline, models, channels, authorRecall, confusions, segment, loboStrict, ccat50, disputed, tomsk, benchPd, sholokhovThematic, ilfHeterogeneity, dynastyPanel, scribe, accession, sholokhovManuscript, nikolaiCrossreg, consistency, prozaBench, multihands, ilfPetrov, cases, rigor, nikolaiCase, nikolaiCats, limits, tarasCase, repro, measurement, publication };
+const data = { corpus, headline, models, channels, authorRecall, confusions, segment, loboStrict, ccat50, disputed, tomsk, benchPd, sholokhovThematic, ilfHeterogeneity, dynastyPanel, scribe, accession, sholokhovManuscript, nikolaiCrossreg, consistency, prozaBench, multihands, ilfPetrov, cases, rigor, nikolaiCase, nikolaiCats, limits, tarasCase, ageevCase, repro, measurement, publication };
 // Reader downloads contain only the aggregates already selected for the site.
 // Raw report files and corpus texts are never copied into public/.
 const caseDefinitions = {
@@ -1284,6 +1365,7 @@ const caseDefinitions = {
   ilfpetrov: { title: "«12 стульев»: данные графиков и контрольных сравнений", keys: ["ilfPetrov", "ilfHeterogeneity", "cases", "rigor"] },
   nikolai: { title: "Дневник Николая II: данные сравнений", keys: ["nikolaiCrossreg", "nikolaiCase", "nikolaiCats", "dynastyPanel", "scribe", "accession"] },
   hohol: { title: "«Тарас Бульба»: данные сравнений и контрольные суммы", keys: ["tarasCase"] },
+  ageev: { title: "«Роман с кокаином»: данные сравнений и контрольных проверок", keys: ["ageevCase"] },
   controls: { title: "Контрольные панели: показатели и условия сравнения", keys: ["limits"] },
 };
 data.caseDownloads = Object.fromEntries(Object.entries(caseDefinitions).map(([id, { title, keys }]) => [id, {

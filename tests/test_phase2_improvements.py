@@ -267,3 +267,21 @@ def test_assess_length_regime_enforces_two_regime_guardrails():
     # Transition band defaults to classical.
     adv_mid = assess_length_regime(700, domain="modern_prose", experimental_short_text_hybrid=True)
     assert adv_mid.recommended_engine == "transition_classical_default"
+
+
+def test_split_token_windows_transformers_v5_bos_eos_fallback():
+    """When build_inputs_with_special_tokens is absent (transformers 5.x), wrap with BOS/EOS."""
+    from stylo.features.embeddings import EmbeddingBlock
+
+    class _V5Tok:
+        bos_token_id = 0
+        eos_token_id = 2
+
+        def num_special_tokens_to_add(self, pair=False):
+            return 2
+
+    emb = EmbeddingBlock(max_length=8, chunk_stride=4)
+    emb._tok = _V5Tok()
+    wins = emb._split_token_windows([10, 11, 12, 13, 14, 15, 16, 17])
+    assert wins == [[0, 10, 11, 12, 13, 14, 15, 2], [0, 14, 15, 16, 17, 2]]
+

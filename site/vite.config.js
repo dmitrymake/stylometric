@@ -1,9 +1,10 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// base: './' — относительные пути, работает на github.io из любой подпапки.
+// base: '/' — корень кастомного домена stylometry.russkiykod.com,
+// чтобы предрендеренные пути глав (/sholokhov/, /ageev/, ...) грузили общие ассеты и JSON.
 export default defineConfig({
   plugins: [react()],
-  base: "./",
+  base: "/",
   build: { outDir: "dist", assetsInlineLimit: 0 },
 });

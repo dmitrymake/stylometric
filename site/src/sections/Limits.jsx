@@ -95,6 +95,61 @@ export default function Limits() {
         Перестановочное условие выполнено, но полнота ниже {fmtScore(T)}. Архивный заказ Курепина относится к заметке 24 мая, а не ко всей подборке из пяти текстов. Это документальный довод в пользу Чехова для одной заметки; авторство всей подборки он не устанавливает.
       </CaseReading>
     </div>
+
+    <div className="module limits-extended">
+      <h3>Новые поисковые проверки (очищенные каталоги и короткие отрывки)</h3>
+      <p className="prose">
+        Эти прогоны выполнены отдельным многодвижковым протоколом (с <code>[ENT]</code>-маскировкой,
+        контролем чистых букв без пунктуации и автор-независимой конформной калибровкой open-set).
+        Они не пересматривают исторические аудиты выше, а показывают, как меняется поведение метода
+        при очистке каталогов и на коротких 300-словных фрагментах.
+      </p>
+      <CaseReading
+        title="«Колокол» (1857–1867): очищенный каталог и конформное «третье перо»"
+        candidates={`А. И. Герцен (${LIMITS.extended.kolokolV2.nHerzen} работ, вкл. ${LIMITS.extended.kolokolV2.nHerzenEra} периода 1857–1867) ↔ Н. П. Огарёв (${LIMITS.extended.kolokolV2.nOgaryov} работ)`}
+      >
+        После удаления франкоязычных текстов, литературоведческих биографий и{" "}
+        {LIMITS.extended.kolokolV2.purgedOverlap} пересечений по 8-граммам панель проходит порог на
+        служебных словах ({sc(LIMITS.extended.kolokolV2.loboFull.E1_fw_only.macro_recall)},{" "}
+        {pLabel(LIMITS.extended.kolokolV2.loboFull.E1_fw_only.perm_p)}), на CLR ({sc(LIMITS.extended.kolokolV2.loboFull.E3_clr_whiten.macro_recall)}),
+        на чистых буквах без пунктуации (CLR {sc(LIMITS.extended.kolokolV2.loboLetters.E3_clr_whiten.macro_recall)})
+        и на срезе эпохи 1857–1867 (служебные слова {sc(LIMITS.extended.kolokolV2.loboEra.E1_fw_only.macro_recall)},
+        ансамбль {sc(LIMITS.extended.kolokolV2.loboEra.E5_classic_ens.macro_recall)}).
+        Автор-независимая конформная калибровка на {LIMITS.extended.kolokolV2.nCalAuthors} публицистах XIX века
+        ({LIMITS.extended.kolokolV2.nCalWorks} работ) дала на отложенных чужих публицистах FPR{" "}
+        {LIMITS.extended.kolokolV2.negFpr.fp}/{LIMITS.extended.kolokolV2.negFpr.total} и отклонила спорное
+        «Письмо из провинции» (1860, «Русский человек») как «третье перо» (p ={" "}
+        {fmtP(LIMITS.extended.kolokolV2.screened[0].p_conformal)}, раскол движков).
+      </CaseReading>
+      <CaseReading
+        title={`«Осколки» 1880-х (${LIMITS.extended.oskolkiShort.windowWords}-словные отрывки): позиция окна и малоресурсные классы`}
+        candidates="А. Чехов (30), Лейкин (30), Лазарев-Грузинский (30), Ал. Чехов (8), Билибин (5)"
+      >
+        Проверка в трёх позициях текста показала позиционную чувствительность классики: в начале и конце
+        300-словного окна классический ансамбль E5 держит {sc(LIMITS.extended.oskolkiShort.positions.start.E5_classic_ens.macro_recall)}{" "}
+        и {sc(LIMITS.extended.oskolkiShort.positions.end.E5_classic_ens.macro_recall)}, но в середине текста
+        проваливается до {sc(LIMITS.extended.oskolkiShort.positions.mid.E5_classic_ens.macro_recall)}{" "}
+        (Ал. Чехов {sc(LIMITS.extended.oskolkiShort.positions.mid.E5_classic_ens.alexander_chekhov)},
+        Билибин {sc(LIMITS.extended.oskolkiShort.positions.mid.E5_classic_ens.bilibin)}).
+        Диагностический контрастивный энкодер N2 (обучен только на современной прозе proza_v2) в середине текста
+        удерживает {sc(LIMITS.extended.oskolkiShort.positions.mid.N2_rubert_v2_diag.macro_recall)}{" "}
+        (Ал. Чехов {sc(LIMITS.extended.oskolkiShort.positions.mid.N2_rubert_v2_diag.alexander_chekhov)},
+        Билибин {sc(LIMITS.extended.oskolkiShort.positions.mid.N2_rubert_v2_diag.bilibin)}), при этом на самом
+        А. Чехове он слабее классики ({sc(LIMITS.extended.oskolkiShort.positions.mid.N2_rubert_v2_diag.chehov)} против{" "}
+        {sc(LIMITS.extended.oskolkiShort.positions.mid.E5_classic_ens.chehov)}), что исключает простую меморизацию Чехова.
+      </CaseReading>
+      <CaseReading
+        title="«Время» и «Эпоха» (1861–1865): выполнимость редакционной панели"
+        candidates={`Ф. Достоевский (${LIMITS.extended.vremyaEpokha.panelCounts.f_dostoevsky}), А. Григорьев (${LIMITS.extended.vremyaEpokha.panelCounts.grigoryev}), Н. Страхов (${LIMITS.extended.vremyaEpokha.panelCounts.strakhov})`}
+      >
+        Редакционный круг разделим под <code>[ENT]</code>-маской: служебные слова{" "}
+        {sc(LIMITS.extended.vremyaEpokha.lobo.E1_fw_only.macro_recall)}, ансамбль E5{" "}
+        {sc(LIMITS.extended.vremyaEpokha.lobo.E5_classic_ens.macro_recall)} ({pLabel(LIMITS.extended.vremyaEpokha.lobo.E5_classic_ens.perm_p)});
+        автор-независимый open-set FPR составил {LIMITS.extended.vremyaEpokha.openSet.neg_holdout_fpr_a005.fp}/{LIMITS.extended.vremyaEpokha.openSet.neg_holdout_fpr_a005.total}.
+        Это пока проверка выполнимости: статьи Достоевского и его коллег взяты из разных цифровых библиотек,
+        а М. М. Достоевский и сами анонимные статьи номеров ещё не собраны в едином издании.
+      </CaseReading>
+    </div>
     <Sources label="Данные контрольных сравнений" artifact="controls" />
   </div></section>;
 }

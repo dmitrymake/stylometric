@@ -204,7 +204,7 @@ def test_reader_downloads_contain_the_displayed_aggregates_and_bind_sources():
     data = json.loads((ROOT / 'site/src/generated/site-data.json').read_text())
     registry = json.loads((ROOT / 'site/src/generated/manifest.json').read_text())
     bound_sources = {row['path']: row['sha256'] for row in registry['sources']}
-    assert set(data['caseDownloads']) == {'sholokhov', 'ilfpetrov', 'nikolai', 'hohol', 'controls'}
+    assert set(data['caseDownloads']) == {'sholokhov', 'ilfpetrov', 'nikolai', 'hohol', 'ageev', 'controls'}
     for chapter, descriptor in data['caseDownloads'].items():
         payload = json.loads((ROOT / 'site/public' / descriptor['publicArtifact']).read_text())
         assert payload['schema'] == 'stylo.reader-data.v1'

@@ -95,6 +95,31 @@ paths:
           ))}
         </div>
 
+        <div className="module reveal" style={{ display: "grid", gap: 16 }}>
+          <h3>Запуск на Google Colab (вручную и через LLM-агента)</h3>
+          <p className="prose muted">
+            Тяжёлые проверки (покнижный LOBO, spaCy-маскировка, короткотекстовые энкодеры) можно
+            вынести на бесплатные или Pro-машины Google Colab, не нагружая локальный процессор.
+            В браузерном ноутбуке достаточно клонировать репозиторий и поставить зависимости:
+          </p>
+          <CodeBlock language="bash" title="Colab Notebook · установка">
+            {`git clone https://github.com/dmitrymake/stylometric.git /content/stylometric
+cd /content/stylometric
+pip install -q uv && uv pip install --system --no-build-isolation -e ".[dev]"
+python3 -m spacy download ru_core_news_lg -q`}
+          </CodeBlock>
+          <p className="prose muted">
+            Для автоматического запуска из терминала через coding-агента (Claude Code, Codex,
+            Antigravity) установите <code>google-colab-cli</code> и передайте агенту готовый
+            промпт из{" "}
+            <a href="https://github.com/dmitrymake/stylometric/blob/main/docs/colab_guide.md" target="_blank" rel="noopener noreferrer">
+              инструкции по Google Colab ↗
+            </a>
+            : агент сам поднимет GPU/CPU-сессию, прогонит антиутечку и многодвижковый контроль,
+            скачает только агрегированный JSON и остановит виртуальную машину.
+          </p>
+        </div>
+
         <div className="module reveal prose">
           <h3>Что требуется для повторения измерения из статьи</h3>
           <p>

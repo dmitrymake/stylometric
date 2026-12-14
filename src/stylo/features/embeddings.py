@@ -245,6 +245,16 @@ class EmbeddingBlock(FeatureBlock):
                     break
         if hasattr(self._tok, "build_inputs_with_special_tokens"):
             return [self._tok.build_inputs_with_special_tokens(w) for w in windows]
+        bos = getattr(self._tok, "bos_token_id", None)
+        if bos is None:
+            bos = getattr(self._tok, "cls_token_id", None)
+        eos = getattr(self._tok, "eos_token_id", None)
+        if eos is None:
+            eos = getattr(self._tok, "sep_token_id", None)
+        prefix = [int(bos)] if bos is not None else []
+        suffix = [int(eos)] if eos is not None else []
+        if prefix or suffix:
+            return [prefix + w + suffix for w in windows]
         return windows
 
     def _encode_token_windows(self, window_id_lists: List[List[int]]) -> np.ndarray:

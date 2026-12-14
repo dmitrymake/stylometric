@@ -1,0 +1,41 @@
+# Стилометрия русской прозы (Stylo)
+
+> Воспроизводимый исследовательский инструмент и интерактивная статья о стилометрическом сравнении авторской манеры русской прозы: как работают служебные слова, Cosine-Delta, синтаксис, work-balanced LOBO и конформный open-set, и где проходят границы метода.
+
+- Canonical site: https://stylometry.russkiykod.com/
+- Source code (MIT): https://github.com/dmitrymake/stylometric
+- Author: Дмитрий Пуртов × Русский код
+- Language: Russian (ru-RU)
+- Core rule: Stylo produces diagnostic candidate rankings and calibrated abstention, NOT probabilities of authorship; raw literary corpora are never redistributed with the code.
+
+## Main Chapters
+
+- [Как это работает (методология и воспроизведение)](https://stylometry.russkiykod.com/): описание признаков (служебные слова, символьные n-граммы, Cosine-Delta, синтаксис), покнижной проверки (LOBO), контрольной панели из 33 произведений с цифровыми источниками, границ метода и запуска локально или на Google Colab.
+- [«Тихий Дон» (М. А. Шолохов и Ф. Д. Крюков)](https://stylometry.russkiykod.com/sholokhov/): шесть независимых линий проверки; гипотеза «литературных негров» и цельной подмены Крюковым не поддержана, при этом положительная атрибуция ранних томов упирается в информационный потолок (общая донская тема, циркулярность эталона).
+- [«Двенадцать стульев» (И. Ильф, Е. Петров и М. Булгаков)](https://stylometry.russkiykod.com/ilfpetrov/): версия об участии Булгакова не поддержана (вкл. 27 глав в справедливом сатирическом регистре 26/27 и 52 вырезанных окна редакции 1928 года — 0/52 к Булгакову). Впервые разделены довоенные сольные фельетоны Ильфа (43 текста, 1923–1929) и Петрова (30 текстов, 1925–1932) внутри одного жанра (FW 0.807, CLR 0.827, E5 0.835, p=0.0005; контроль 400w и чистых букв пройдены); в дилогии их служебные слова сбалансированы 50/50, а в 3-сторонней чисто сольной панели 27 глав делятся 13 Ильф / 14 Петров / 0 Булгаков.
+- [Дневник Николая II](https://stylometry.russkiykod.com/nikolai/): подлог не подтверждается; аномалия между дневником и письмами реальна, но объясняется династическим регистром (сверка автографа 1896 года, не-копипаст камер-фурьерских журналов и аналогичный разрыв у Александра III).
+- [«Тарас Бульба» (редакция 1842 года)](https://stylometry.russkiykod.com/hohol/): после work-balanced аудита уникальная рука крупных добавлений 1842 года не установлена (многоавторные панели не проходят gate 0.80, а валидные бинарные пары Гоголь–Анненков и Гоголь–Сомов дают противоположные направления).
+- [«Роман с кокаином» (1934): М. Агеев (Марк Леви) vs В. Набоков](https://stylometry.russkiykod.com/ageev/): на очищенной 8-авторской панели (119 произведений с уникальными SHA-256, LOBO E5 0.972, автор-независимый open-set FPR 0/15) ровесник Набокова «Отчаяние» (1934) проходит порог α=0.05 (p=0.032), а «Роман с кокаином» целиком (p=0.258) и все 4 его части отклоняются как чужая рука. На 18 равнодлинных блоках по 2 500 слов все 7 движков и контроль чистых букв без пунктуации (CLR 14/18, p=0.0037, 98.1-й перцентиль чужих пар; E5 16/18, p=0.0002) единогласно связывают роман с рассказом Марка Леви «Паршивый народ» (1934). Оговорка: оба текста Агеева взяты из одного электронного издания 1990 года (РВБ).
+
+## Additional Controls & Limits
+
+- «Колокол» (1857–1867): на очищенном каталоге (11 Герцен vs 13 Огарёв, вкл. срез 1857–1867) разделение проходит 0.80 (E1_fw 0.885, CLR 0.923, pure-letter CLR 0.962); автор-независимый конформный open-set (FPR 0/19) отклоняет спорное «Письмо из провинции» (1860) как «третье перо» (p=0.600).
+- «Осколки» 1880-х (300-словные окна): показана позиционная чувствительность классики в середине коротких текстов (0.573) против стабильного малоресурсного переноса контрастивного адаптера N2 (0.802, без меморизации Чехова).
+- «Время» и «Эпоха» (1861–1865): позитив-контроль редакционного круга (Ф. Достоевский, А. Григорьев, Н. Страхов) выполнен (E5 0.956, open-set FPR 1/20), но требует единого издания и сбора анонимных статей номеров.
+
+## Reproducibility & Google Colab + LLM Setup
+
+- [Colab & LLM Agent Runbook](https://github.com/dmitrymake/stylometric/blob/main/docs/colab_guide.md): пошаговая инструкция запуска Stylo в Google Colab Notebook и автоматически через `google-colab-cli` с готовым промптом для LLM-агента.
+- [Status Ledger (normative scientific limits)](https://github.com/dmitrymake/stylometric/blob/main/research/governance/status_ledger.json)
+
+## Public Machine-Readable Datasets (JSON, no raw texts)
+
+- https://stylometry.russkiykod.com/evidence/sholokhov.json
+- https://stylometry.russkiykod.com/evidence/ilfpetrov.json
+- https://stylometry.russkiykod.com/evidence/nikolai.json
+- https://stylometry.russkiykod.com/evidence/hohol.json
+- https://stylometry.russkiykod.com/evidence/ageev.json
+- https://stylometry.russkiykod.com/evidence/controls.json
+- https://stylometry.russkiykod.com/measurement/publication-comparison-v1.json
+- https://stylometry.russkiykod.com/measurement/publication-prose-v1-catalog.json
+- https://stylometry.russkiykod.com/measurement/topic-validity-aggregate.json

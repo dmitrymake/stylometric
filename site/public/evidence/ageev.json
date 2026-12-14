@@ -1,0 +1,443 @@
+{
+  "schema": "stylo.reader-data.v1",
+  "chapter": "ageev",
+  "title": "«Роман с кокаином»: данные сравнений и контрольных проверок",
+  "scope": "Aggregate values used by the chapter and its shared controls. The files do not contain corpus texts or establish authorship probabilities.",
+  "datasets": {
+    "ageevCase": {
+      "title": "«Роман с кокаином» (1934): М. Агеев (Марк Леви) против В. Набокова",
+      "hypothesis": "Написал ли «Роман с кокаином» (1934, «Числа») В. В. Набоков (гипотеза Н. Струве, 1985), или стилометрия независимо подтверждает единство руки с рассказом «Паршивый народ» (1934) М. Агеева (Марка Леви)?",
+      "verdict": "supported_ageev_nabokov_refuted",
+      "cocaineWords": 44200,
+      "cocaineSha": "8e303577598571831211785db9df258a54bcaba38456e234c215f09d50c75c32",
+      "parshivyWords": 2515,
+      "parshivySha": "5b52c2a2086ad6289cbd7d5c1696ede5c5046eeed36523e18b1b9c950b8c11af",
+      "nPanelWorks": 119,
+      "antiLeakHits": 0,
+      "panelCounts": {
+        "nabokov": 25,
+        "gazdanov": 12,
+        "bunin": 14,
+        "kuprin": 14,
+        "aldanov": 14,
+        "osorgin": 14,
+        "zamyatin": 14,
+        "dostoevsky": 12
+      },
+      "parts": [
+        {
+          "id": "part1_Gimnaziya_ch01_06",
+          "label": "Гимназия",
+          "words": 9286
+        },
+        {
+          "id": "part2_Sonya_ch07_18",
+          "label": "Соня",
+          "words": 18066
+        },
+        {
+          "id": "part3_Kokain_ch19_25",
+          "label": "Кокаин",
+          "words": 9135
+        },
+        {
+          "id": "part4_Mysli_ch26_30",
+          "label": "Мысли",
+          "words": 8074
+        }
+      ],
+      "openSet": {
+        "cohort_authors": [
+          "andreev",
+          "artsybashev"
+        ],
+        "n_cohort_works": 10,
+        "cal_authors": [
+          "averchenko",
+          "babel",
+          "buhov",
+          "gorky",
+          "sasha_chernyj",
+          "sologub"
+        ],
+        "n_cal_works": 30,
+        "neg_holdout_authors": [
+          "teffi",
+          "tolstoj_an",
+          "veresaev"
+        ],
+        "n_neg_holdout_works": 15
+      },
+      "lobo": {
+        "E1_fw_only": {
+          "macro_recall": 0.8553,
+          "perm_p": 0.0005
+        },
+        "E2_delta_cos": {
+          "macro_recall": 0.9304,
+          "perm_p": 0.0005
+        },
+        "E3_clr_whiten": {
+          "macro_recall": 0.9253,
+          "perm_p": 0.0005
+        },
+        "E4_char_svm": {
+          "macro_recall": 0.9821,
+          "perm_p": 0.0005
+        },
+        "E5_classic_ens": {
+          "macro_recall": 0.9722,
+          "perm_p": 0.0005
+        }
+      },
+      "conformal": {
+        "tau_a005": 6.4063,
+        "neg_holdout_fpr_a005": {
+          "fp": 0,
+          "total": 15,
+          "rate": 0
+        },
+        "positive_controls": [
+          {
+            "id": "nabokov_otchayanie_1934",
+            "label": "В. Набоков · «Отчаяние» (1934)",
+            "expected": "nabokov",
+            "top1": "nabokov",
+            "snorm": 5.27,
+            "p_conformal": 0.032,
+            "accept_a005": true
+          },
+          {
+            "id": "nabokov_fialta9",
+            "label": "В. Набоков · «Весна в Фиальте» (#9)",
+            "expected": "nabokov",
+            "top1": "nabokov",
+            "snorm": 4.7,
+            "p_conformal": 0.065,
+            "accept_a005": false
+          },
+          {
+            "id": "nabokov_podlets",
+            "label": "В. Набоков · «Подлец»",
+            "expected": "nabokov",
+            "top1": "nabokov",
+            "snorm": 2.71,
+            "p_conformal": 0.355,
+            "accept_a005": false
+          },
+          {
+            "id": "gazdanov_alexandr",
+            "label": "Г. Газданов · «Призрак Александра Вольфа»",
+            "expected": "gazdanov",
+            "top1": "gazdanov",
+            "snorm": 8.69,
+            "p_conformal": 0.032,
+            "accept_a005": true
+          },
+          {
+            "id": "gazdanov_awake",
+            "label": "Г. Газданов · «Пробуждение»",
+            "expected": "gazdanov",
+            "top1": "gazdanov",
+            "snorm": 8.18,
+            "p_conformal": 0.032,
+            "accept_a005": true
+          },
+          {
+            "id": "dostoevsky_bednye",
+            "label": "Ф. Достоевский · «Бедные люди»",
+            "expected": "dostoevsky",
+            "top1": "dostoevsky",
+            "snorm": 9.73,
+            "p_conformal": 0.032,
+            "accept_a005": true
+          },
+          {
+            "id": "dostoevsky_igrok",
+            "label": "Ф. Достоевский · «Игрок»",
+            "expected": "dostoevsky",
+            "top1": "dostoevsky",
+            "snorm": 5.83,
+            "p_conformal": 0.032,
+            "accept_a005": true
+          }
+        ],
+        "targets": [
+          {
+            "id": "cocaine_full",
+            "label": "«Роман с кокаином» (целиком)",
+            "top1": "nabokov",
+            "snorm": 3.2,
+            "nabokov": 3.2,
+            "gazdanov": 1.38,
+            "dostoevsky": 0.78,
+            "p_conformal": 0.258,
+            "accept_a005": false
+          },
+          {
+            "id": "part1_Gimnaziya",
+            "label": "Часть I · «Гимназия»",
+            "top1": "nabokov",
+            "snorm": 3.45,
+            "nabokov": 3.45,
+            "gazdanov": 2.38,
+            "dostoevsky": 1.15,
+            "p_conformal": 0.323,
+            "accept_a005": false
+          },
+          {
+            "id": "part2_Sonya",
+            "label": "Часть II · «Соня»",
+            "top1": "gazdanov",
+            "snorm": 2.57,
+            "nabokov": 2.43,
+            "gazdanov": 2.57,
+            "dostoevsky": 1.61,
+            "p_conformal": 0.484,
+            "accept_a005": false
+          },
+          {
+            "id": "part3_Kokain",
+            "label": "Часть III · «Кокаин»",
+            "top1": "nabokov",
+            "snorm": 3.31,
+            "nabokov": 3.31,
+            "gazdanov": 0.73,
+            "dostoevsky": 1.31,
+            "p_conformal": 0.355,
+            "accept_a005": false
+          },
+          {
+            "id": "part4_Mysli",
+            "label": "Часть IV · «Мысли»",
+            "top1": "nabokov",
+            "snorm": 2.19,
+            "nabokov": 2.19,
+            "gazdanov": 1.54,
+            "dostoevsky": 1.01,
+            "p_conformal": 0.484,
+            "accept_a005": false
+          },
+          {
+            "id": "parshivy_narod",
+            "label": "М. Агеев · «Паршивый народ» (1934)",
+            "top1": "nabokov",
+            "snorm": 2.46,
+            "nabokov": 2.46,
+            "gazdanov": -0.93,
+            "dostoevsky": -1.08,
+            "p_conformal": 0.484,
+            "accept_a005": false
+          }
+        ]
+      },
+      "lm2500": {
+        "n_cocaine_blocks": 18,
+        "block_words": 2500,
+        "engines": [
+          {
+            "id": "E1_fw_only",
+            "label": "Служебные слова (405 слов)",
+            "to_parshivy": 0.0389,
+            "to_nabokov": 0.0074,
+            "to_gazdanov": 0.037,
+            "to_dostoevsky": 0.0226,
+            "ci95": [
+              0.0026,
+              0.0597
+            ],
+            "wins_vs_nabokov": "13/18",
+            "wins_vs_gazdanov": "11/18",
+            "perm_p": 0.0226,
+            "pct_diff": 0.7816
+          },
+          {
+            "id": "E2_delta_cos",
+            "label": "Cosine-Delta (500 MFW)",
+            "to_parshivy": 0.0746,
+            "to_nabokov": 0.0098,
+            "to_gazdanov": 0.0437,
+            "to_dostoevsky": -0.0059,
+            "ci95": [
+              0.0232,
+              0.1087
+            ],
+            "wins_vs_nabokov": "11/18",
+            "wins_vs_gazdanov": "11/18",
+            "perm_p": 0.0061,
+            "pct_diff": 0.8969
+          },
+          {
+            "id": "E3_clr_whiten",
+            "label": "CLR + Ledoit-Wolf",
+            "to_parshivy": 0.0863,
+            "to_nabokov": 0.0341,
+            "to_gazdanov": 0.0323,
+            "to_dostoevsky": -0.0284,
+            "ci95": [
+              0.0212,
+              0.0833
+            ],
+            "wins_vs_nabokov": "14/18",
+            "wins_vs_gazdanov": "14/18",
+            "perm_p": 0.0021,
+            "pct_diff": 0.9813
+          },
+          {
+            "id": "E3_clr_pure_letters",
+            "label": "CLR · чистые буквы (без пунктуации)",
+            "to_parshivy": 0.0863,
+            "to_nabokov": 0.0341,
+            "to_gazdanov": 0.0323,
+            "to_dostoevsky": -0.0284,
+            "ci95": [
+              0.0217,
+              0.0835
+            ],
+            "wins_vs_nabokov": "14/18",
+            "wins_vs_gazdanov": "14/18",
+            "perm_p": 0.0037,
+            "pct_diff": 0.9813
+          },
+          {
+            "id": "E4b_char_cos",
+            "label": "Символьные n-граммы (char_wb 3–5)",
+            "to_parshivy": 0.428,
+            "to_nabokov": 0.3309,
+            "to_gazdanov": 0.4101,
+            "to_dostoevsky": 0.3823,
+            "ci95": [
+              0.0893,
+              0.1049
+            ],
+            "wins_vs_nabokov": "18/18",
+            "wins_vs_gazdanov": "13/18",
+            "perm_p": 0.0001,
+            "pct_diff": 0.9693
+          },
+          {
+            "id": "E5_classic_concat",
+            "label": "Классический ансамбль E5",
+            "to_parshivy": 0.1569,
+            "to_nabokov": 0.0956,
+            "to_gazdanov": 0.1308,
+            "to_dostoevsky": 0.0926,
+            "ci95": [
+              0.0367,
+              0.0857
+            ],
+            "wins_vs_nabokov": "16/18",
+            "wins_vs_gazdanov": "11/18",
+            "perm_p": 0.0002,
+            "pct_diff": 0.9452
+          },
+          {
+            "id": "N1_diag",
+            "label": "ruRoBERTa-large LoRA (диагностика)",
+            "to_parshivy": 0.7955,
+            "to_nabokov": 0.6376,
+            "to_gazdanov": 0.803,
+            "to_dostoevsky": 0.6247,
+            "ci95": [
+              0.1392,
+              0.1755
+            ],
+            "wins_vs_nabokov": "18/18",
+            "wins_vs_gazdanov": "8/18",
+            "perm_p": 0.0001,
+            "pct_diff": 0.8373
+          },
+          {
+            "id": "N2_diag",
+            "label": "ruBERT-large LoRA (диагностика)",
+            "to_parshivy": 0.859,
+            "to_nabokov": 0.7066,
+            "to_gazdanov": 0.8047,
+            "to_dostoevsky": 0.7792,
+            "ci95": [
+              0.1397,
+              0.1662
+            ],
+            "wins_vs_nabokov": "18/18",
+            "wins_vs_gazdanov": "18/18",
+            "perm_p": 0.0001,
+            "pct_diff": 0.9233
+          }
+        ]
+      },
+      "byPartClr": [
+        {
+          "id": "part1_Gimnaziya",
+          "label": "Гимназия",
+          "words": 9286,
+          "to_parshivy": 0.08,
+          "to_nabokov": 0.0231,
+          "to_gazdanov": 0.0579,
+          "to_dostoevsky": -0.011
+        },
+        {
+          "id": "part2_Sonya",
+          "label": "Соня",
+          "words": 18066,
+          "to_parshivy": 0.2092,
+          "to_nabokov": 0.0524,
+          "to_gazdanov": 0.1144,
+          "to_dostoevsky": -0.0285
+        },
+        {
+          "id": "part3_Kokain",
+          "label": "Кокаин",
+          "words": 9135,
+          "to_parshivy": 0.1709,
+          "to_nabokov": 0.0065,
+          "to_gazdanov": -0.0186,
+          "to_dostoevsky": -0.0174
+        },
+        {
+          "id": "part4_Mysli",
+          "label": "Мысли",
+          "words": 8074,
+          "to_parshivy": 0.0729,
+          "to_nabokov": 0.0527,
+          "to_gazdanov": 0.0351,
+          "to_dostoevsky": -0.0447
+        }
+      ],
+      "homogeneity": {
+        "E1_fw_only": 0.4222,
+        "E3_clr_whiten": 0.3757,
+        "E4b_char_cos": 0.7097,
+        "E5_classic_concat": 0.4839
+      },
+      "caveats": [
+        "Статус исследования — поисковый (exploratory) с полной проверкой SHA-256 каталога и нулевыми утечками, без запечатанной предрегистрации.",
+        "Вне «Романа с кокаином» у М. Агеева (Марка Леви) известен лишь один художественный рассказ «Паршивый народ» (2 515 слов, 1934), и оба текста взяты из одного электронного издания 1990 года (РВБ). Контроль чистых букв (CLR без пунктуации: 98.1-й перцентиль, p=0.0037) исключает типографику и знаки препинания издания, но полностью исключить общую редакторскую унификацию орфографии/словоформ 1990 года на одном источнике нельзя.",
+        "Два коротких контрольных рассказа Набокова («Весна в Фиальте #9» и «Подлец») в строгом конформном режиме α=0.05 (tau=6.41) ушли в воздержание (хотя по top-1 оба правильно отнесены к Набокову); полный роман-ровесник «Отчаяние» (1934) прошёл α=0.05 уверенно (p=0.032)."
+      ],
+      "sources": [
+        {
+          "cite": "М. Агеев (Марк Леви). «Роман с кокаином» (1934) и «Паршивый народ» (1934) — Русская виртуальная библиотека (по изд. 1990 г.)",
+          "url": "https://rvb.ru/20vek/ageev/1990/text/01.html"
+        },
+        {
+          "cite": "В. В. Набоков (Сирин) — 28 оригинальных русскоязычных произведений (переводы с английского и пьесы исключены) — lib.ru/NABOKOW",
+          "url": "http://lib.ru/NABOKOW/"
+        },
+        {
+          "cite": "Г. Газданов (lib.ru/GAZDANOW), И. Бунин, А. Куприн, М. Алданов, М. Осоргин, Е. Замятин, Ф. Достоевский и 11 контрольных авторов (az.lib.ru)",
+          "url": "http://az.lib.ru/"
+        },
+        {
+          "cite": "М. Сорокина, Г. Суперфин (1994). «Был такой писатель Агеев...» — архивное установление личности Марка Лазаревича Леви (1898–1973)",
+          "url": "https://rvb.ru/20vek/ageev/"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "path": "docs/cases/ageev_cocaine.json",
+      "sha256": "94f4c195756412d6537c91f49c3240279733b4125c4293137167e633e81e949a"
+    }
+  ]
+}

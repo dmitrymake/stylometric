@@ -1,0 +1,30 @@
+User-agent: *
+Allow: /
+
+# Search engines & AI search / answer engines (GEO/AEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://stylometry.russkiykod.com/sitemap.xml
+Host: https://stylometry.russkiykod.com

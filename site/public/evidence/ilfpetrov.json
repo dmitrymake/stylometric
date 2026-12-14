@@ -13,6 +13,330 @@
         "projP12": 0.3,
         "projPgt": 0.33
       },
+      "prewarSolo": {
+        "ilfWorks": 43,
+        "ilfWords": 29724,
+        "petrovWorks": 30,
+        "petrovWords": 22562,
+        "purgedOverlap": 3,
+        "lenOnlyRecall": 0.5624,
+        "lobo": {
+          "E1_fw_only": {
+            "macro_recall": 0.807,
+            "perm_p": 0.0005
+          },
+          "E2_delta_cos": {
+            "macro_recall": 0.8403,
+            "perm_p": 0.0005
+          },
+          "E3_clr_whiten": {
+            "macro_recall": 0.8271,
+            "perm_p": 0.0005
+          },
+          "E4_char_svm": {
+            "macro_recall": 0.8535,
+            "perm_p": 0.0005
+          },
+          "E5_classic_ens": {
+            "macro_recall": 0.8353,
+            "perm_p": 0.0005
+          },
+          "N1_ruroberta_v2_diag": {
+            "macro_recall": 0.8287,
+            "ilf_recall": 0.7907,
+            "petrov_recall": 0.8667
+          },
+          "N2_rubert_v2_diag": {
+            "macro_recall": 0.8287,
+            "ilf_recall": 0.7907,
+            "petrov_recall": 0.8667
+          }
+        },
+        "lobo400w": {
+          "E1_fw_only": {
+            "macro_recall": 0.7954,
+            "perm_p": 0.0005
+          },
+          "E2_delta_cos": {
+            "macro_recall": 0.7853,
+            "perm_p": 0.0005
+          },
+          "E3_clr_whiten": {
+            "macro_recall": 0.8337,
+            "perm_p": 0.0005
+          },
+          "E4_char_svm": {
+            "macro_recall": 0.8085,
+            "perm_p": 0.0005
+          },
+          "E5_classic_ens": {
+            "macro_recall": 0.8186,
+            "perm_p": 0.0005
+          }
+        },
+        "loboLetters": {
+          "E1_fw_only": {
+            "macro_recall": 0.807,
+            "perm_p": 0.0005
+          },
+          "E2_delta_cos": {
+            "macro_recall": 0.8403,
+            "perm_p": 0.0005
+          },
+          "E3_clr_whiten": {
+            "macro_recall": 0.8271,
+            "perm_p": 0.0005
+          },
+          "E4_char_svm": {
+            "macro_recall": 0.8418,
+            "perm_p": 0.0005
+          },
+          "E5_classic_ens": {
+            "macro_recall": 0.8236,
+            "perm_p": 0.0005
+          }
+        },
+        "fwBalance": {
+          "12chairs_30dney_1928": {
+            "ilf_solo": 0.0012,
+            "petrov_solo": -0.0012
+          },
+          "12chairs_canonical": {
+            "ilf_solo": -0.0002,
+            "petrov_solo": 0.0002
+          },
+          "golden_calf": {
+            "ilf_solo": -0.0006,
+            "petrov_solo": 0.0006
+          }
+        },
+        "conformal": {
+          "neg_holdout_fpr_a005": {
+            "fp": 0,
+            "total": 30
+          },
+          "targets": [
+            {
+              "id": "12chairs_30dney_1928",
+              "ilf_snorm": 1.201,
+              "petrov_snorm": 1.876,
+              "p_conformal": 0.5161,
+              "accept_a005": false
+            },
+            {
+              "id": "12chairs_canonical",
+              "ilf_snorm": 1.205,
+              "petrov_snorm": 1.927,
+              "p_conformal": 0.5161,
+              "accept_a005": false
+            },
+            {
+              "id": "golden_calf",
+              "ilf_snorm": 1.197,
+              "petrov_snorm": 1.792,
+              "p_conformal": 0.6452,
+              "accept_a005": false
+            }
+          ]
+        },
+        "pureSolo3Way": {
+          "note": "Обучение строго на сольных текстах без единого совместного произведения Ильфа и Петрова: 43 Ильф (1923–1929) vs 30 Петров (1925–1932) vs 40 фельетонов Булгакова (1922–1926).",
+          "lobo_masked": {
+            "E1_fw_only": {
+              "macro_recall": 0.6025,
+              "perm_p": 0.0005
+            },
+            "E2_delta_cos": {
+              "macro_recall": 0.6729,
+              "perm_p": 0.0005
+            },
+            "E3_clr_whiten": {
+              "macro_recall": 0.7447,
+              "perm_p": 0.0005
+            },
+            "E4_char_svm": {
+              "macro_recall": 0.8091,
+              "perm_p": 0.0005
+            },
+            "E5_classic_ens": {
+              "macro_recall": 0.7507,
+              "perm_p": 0.0005
+            }
+          },
+          "whole_novels_E5": {
+            "12chairs_30dney_1928": {
+              "ilf_solo": 0.6866,
+              "petrov_solo": 0.5078,
+              "bulgakov_feuilleton": -1.1944
+            },
+            "12chairs_canonical": {
+              "ilf_solo": 0.7541,
+              "petrov_solo": 0.3083,
+              "bulgakov_feuilleton": -1.0624
+            },
+            "golden_calf": {
+              "ilf_solo": 0.8401,
+              "petrov_solo": 0.5033,
+              "bulgakov_feuilleton": -1.3434
+            }
+          },
+          "chapter_27_winners_masked": {
+            "E1_fw_only": {
+              "ilf_solo": 13,
+              "petrov_solo": 11,
+              "bulgakov_feuilleton": 3
+            },
+            "E2_delta_cos": {
+              "ilf_solo": 14,
+              "petrov_solo": 13,
+              "bulgakov_feuilleton": 0
+            },
+            "E3_clr_whiten": {
+              "ilf_solo": 7,
+              "petrov_solo": 18,
+              "bulgakov_feuilleton": 2
+            },
+            "E4_char_svm": {
+              "ilf_solo": 13,
+              "petrov_solo": 13,
+              "bulgakov_feuilleton": 1
+            },
+            "E5_classic_ens": {
+              "ilf_solo": 13,
+              "petrov_solo": 14,
+              "bulgakov_feuilleton": 0
+            }
+          }
+        },
+        "fairFiction": {
+          "candidates": [
+            "ilf_petrov_fiction",
+            "bulgakov_fiction",
+            "averchenko",
+            "teffi",
+            "tolstoj_an",
+            "babel"
+          ],
+          "lobo_masked": {
+            "E1_fw_only": {
+              "macro_recall": 0.7254,
+              "perm_p": 0.0005
+            },
+            "E2_delta_cos": {
+              "macro_recall": 0.7784,
+              "perm_p": 0.0005
+            },
+            "E3_clr_whiten": {
+              "macro_recall": 0.8195,
+              "perm_p": 0.0005
+            },
+            "E4_char_svm": {
+              "macro_recall": 0.9084,
+              "perm_p": 0.0005
+            },
+            "E5_classic_ens": {
+              "macro_recall": 0.8987,
+              "perm_p": 0.0005
+            }
+          },
+          "neg_holdout_author_disjoint_fpr_a005": {
+            "fp": 0,
+            "total": 30,
+            "rate": 0
+          },
+          "chapter_27_winners_masked": {
+            "E1_fw_only": {
+              "ilf_petrov_fiction": 15,
+              "tolstoj_an": 4,
+              "babel": 3,
+              "averchenko": 3,
+              "bulgakov_fiction": 2,
+              "teffi": 0
+            },
+            "E2_delta_cos": {
+              "ilf_petrov_fiction": 21,
+              "bulgakov_fiction": 3,
+              "tolstoj_an": 1,
+              "teffi": 1,
+              "babel": 1,
+              "averchenko": 0
+            },
+            "E3_clr_whiten": {
+              "ilf_petrov_fiction": 22,
+              "babel": 2,
+              "averchenko": 2,
+              "tolstoj_an": 1,
+              "bulgakov_fiction": 0,
+              "teffi": 0
+            },
+            "E4_char_svm": {
+              "ilf_petrov_fiction": 27,
+              "bulgakov_fiction": 0,
+              "averchenko": 0,
+              "teffi": 0,
+              "tolstoj_an": 0,
+              "babel": 0
+            },
+            "E5_classic_ens": {
+              "ilf_petrov_fiction": 26,
+              "teffi": 1,
+              "bulgakov_fiction": 0,
+              "averchenko": 0,
+              "tolstoj_an": 0,
+              "babel": 0
+            }
+          }
+        },
+        "diff1928": {
+          "n_cut_paragraphs": 788,
+          "cut_words": 24932,
+          "n_stable_paragraphs": 1032,
+          "stable_words": 32016,
+          "self_similarity_cut_vs_stable_masked": {
+            "E1_fw_only": 0.2041,
+            "E2_delta_cos": 0.4405,
+            "E3_clr_whiten": 0.3588,
+            "E4b_char_cos": 0.7625
+          },
+          "n_cut_500w_windows": 52,
+          "cut_500w_winners_E5_masked": {
+            "ilf_petrov_fiction": 22,
+            "babel": 22,
+            "averchenko": 5,
+            "teffi": 2,
+            "tolstoj_an": 1,
+            "bulgakov_fiction": 0
+          },
+          "cut_500w_winners_SVM_masked": {
+            "ilf_petrov_fiction": 21,
+            "babel": 27,
+            "averchenko": 3,
+            "teffi": 1,
+            "tolstoj_an": 0,
+            "bulgakov_fiction": 0
+          }
+        },
+        "targets": [
+          {
+            "id": "12chairs_30dney_1928",
+            "label": "«12 стульев» (ред. 1928, «30 дней»)",
+            "words": 75104,
+            "sha256": "55804db2d4f69bb25957a567e5ee3d839d130eb1efc652e04c3ba61d7477844d"
+          },
+          {
+            "id": "12chairs_canonical",
+            "label": "«12 стульев» (каноническая ред., 27 глав)",
+            "words": 54078,
+            "sha256": "4a35d022213da4f717966eb7a29a25d15be271cc648595f561bbe6ad56690441"
+          },
+          {
+            "id": "golden_calf",
+            "label": "«Золотой телёнок»",
+            "words": 52754,
+            "sha256": "6d5b3625788685649220ea2fe44be977bb406e10fe2ac0f78b61b498874bfd03"
+          }
+        ]
+      },
       "dvenadtsat": {
         "nChunks": 208,
         "foreign": 0.37,
@@ -2523,6 +2847,10 @@
     {
       "path": "docs/audit_genre_crossauthor.json",
       "sha256": "a62925f5814c3427698cd005c63db9ca7cd80d178d3593e1d8ce8a6e5957f86a"
+    },
+    {
+      "path": "docs/cases/ilfpetrov_prewar_solo.json",
+      "sha256": "3d4e3ffce6558100e0b10fbc393922bad96b770fe2fd8e9fd115ec7163110efc"
     },
     {
       "path": "docs/cases_attribution.json",

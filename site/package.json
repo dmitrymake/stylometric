@@ -8,7 +8,8 @@
     "predev": "node ../scripts/gen-site-data.mjs",
     "dev": "vite",
     "prebuild": "node ../scripts/gen-site-data.mjs",
-    "build": "npm run check:undef && vite build && npm run test:render",
+    "build": "npm run check:undef && vite build && npm run prerender && npm run test:render",
+    "prerender": "node ./scripts/prerender.mjs",
     "check:undef": "node ./scripts/check-no-undef.mjs",
     "test:render": "node ./scripts/check-render.mjs",
     "preview": "vite preview"

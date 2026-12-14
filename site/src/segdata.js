@@ -14,6 +14,9 @@ export const LIMITS = D.limits;
 // Кейс «Тараса Бульбы»: паспорта gate-first слоя + manifest target hashes.
 export const TARAS = D.tarasCase;
 
+// Кейс «Роман с кокаином» (1934): М. Агеев (Марк Леви) vs В. Набоков.
+export const AGEEV = D.ageevCase;
+
 // Воспроизводимость gate-кейсов: перепрогон бит-в-бит (docs/repro_gates.json через генератор).
 export const REPRO = D.repro;
 
@@ -25,6 +28,7 @@ export const ILF_PETROV = {
   solo: { ...D.ilfPetrov.solo,
     ilfSource: "Записные книжки (1925–1937), сольный Ильф",
     petrovSource: "военная публицистика + мемуар об Ильфе (1940–42), сольный Петров" },
+  prewarSolo: D.ilfPetrov.prewarSolo,
   heterogeneity: D.ilfHeterogeneity, // docs/ilfpetrov_heterogeneity.json (генератор)
 };
 

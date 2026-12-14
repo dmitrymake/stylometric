@@ -103,7 +103,264 @@
           "perm": 0.009,
           "status": "fail"
         }
-      ]
+      ],
+      "extended": {
+        "kolokolV2": {
+          "nHerzen": 11,
+          "nHerzenEra": 7,
+          "nOgaryov": 13,
+          "purgedOverlap": 32,
+          "nCalAuthors": 10,
+          "nCalWorks": 29,
+          "negFpr": {
+            "fp": 0,
+            "total": 19,
+            "rate": 0
+          },
+          "loboFull": {
+            "E1_fw_only": {
+              "macro_recall": 0.8846,
+              "perm_p": 0.0005
+            },
+            "E2_delta_cos": {
+              "macro_recall": 0.8077,
+              "perm_p": 0.0005
+            },
+            "E3_clr_whiten": {
+              "macro_recall": 0.9231,
+              "perm_p": 0.0005
+            },
+            "E4_char_svm": {
+              "macro_recall": 0.8007,
+              "perm_p": 0.001
+            },
+            "E5_classic_ens": {
+              "macro_recall": 0.8461,
+              "perm_p": 0.0015
+            }
+          },
+          "loboLetters": {
+            "E1_fw_only": {
+              "macro_recall": 0.8846,
+              "perm_p": 0.0005
+            },
+            "E2_delta_cos": {
+              "macro_recall": 0.8077,
+              "perm_p": 0.0005
+            },
+            "E3_clr_whiten": {
+              "macro_recall": 0.9616,
+              "perm_p": 0.0005
+            },
+            "E4_char_svm": {
+              "macro_recall": 0.8392,
+              "perm_p": 0.0015
+            },
+            "E5_classic_ens": {
+              "macro_recall": 0.8461,
+              "perm_p": 0.0015
+            }
+          },
+          "loboEra": {
+            "E1_fw_only": {
+              "macro_recall": 0.8846,
+              "perm_p": 0.0035
+            },
+            "E2_delta_cos": {
+              "macro_recall": 0.8077,
+              "perm_p": 0.0005
+            },
+            "E3_clr_whiten": {
+              "macro_recall": 0.9231,
+              "perm_p": 0.0005
+            },
+            "E4_char_svm": {
+              "macro_recall": 0.533,
+              "perm_p": 0.10995
+            },
+            "E5_classic_ens": {
+              "macro_recall": 0.9231,
+              "perm_p": 0.0005
+            }
+          },
+          "screened": [
+            {
+              "id": "ws_kol:Письмо из провинции (1860, «Русский человек»)",
+              "words": 2609,
+              "role": "disputed_third_hand",
+              "top1": "ogaryov",
+              "snorm": 0.7891,
+              "p_conformal": 0.6,
+              "accept_a005": false,
+              "all_4_agree": false
+            },
+            {
+              "id": "ogaryov_kolokol:Братья солдаты! Ведут вас бить поляков...",
+              "words": 729,
+              "role": "positive_control_ogaryov",
+              "top1": "ogaryov",
+              "snorm": 2.97,
+              "p_conformal": 0.0333,
+              "accept_a005": true,
+              "all_4_agree": true
+            },
+            {
+              "id": "ogaryov_kolokol:Ответ на письмо малороссийского помещика",
+              "words": 5763,
+              "role": "positive_control_ogaryov",
+              "top1": "ogaryov",
+              "snorm": 2.2191,
+              "p_conformal": 0.1,
+              "accept_a005": false,
+              "all_4_agree": true
+            },
+            {
+              "id": "az_herzen:Августейшие путешественники",
+              "words": 3217,
+              "role": "positive_control_herzen",
+              "top1": "herzen",
+              "snorm": 2.5506,
+              "p_conformal": 0.0667,
+              "accept_a005": false,
+              "all_4_agree": true
+            },
+            {
+              "id": "az_herzen:Москва и Петербург",
+              "words": 4459,
+              "role": "positive_control_herzen",
+              "top1": "herzen",
+              "snorm": 1.0154,
+              "p_conformal": 0.2333,
+              "accept_a005": false,
+              "all_4_agree": true
+            },
+            {
+              "id": "ws_kol:Дневник 1859 года (Добролюбов)",
+              "words": 1380,
+              "role": "negative_control_third_hand",
+              "top1": "herzen",
+              "snorm": 0.6278,
+              "p_conformal": 0.6333,
+              "accept_a005": false,
+              "all_4_agree": false
+            }
+          ]
+        },
+        "oskolkiShort": {
+          "anchorCounts": {
+            "chehov": 30,
+            "lejkin": 30,
+            "lazarevsky": 30,
+            "alexander_chekhov": 8,
+            "bilibin": 5
+          },
+          "windowWords": 300,
+          "positions": {
+            "start": {
+              "E5_classic_ens": {
+                "macro_recall": 0.83,
+                "alexander_chekhov": 0.75,
+                "bilibin": 0.6,
+                "chehov": 0.8667,
+                "perm_p": 0.001
+              },
+              "N1_ruroberta_v2_diag": {
+                "macro_recall": 0.7117,
+                "alexander_chekhov": 0.625,
+                "bilibin": 0.6,
+                "chehov": 0.4333
+              },
+              "N2_rubert_v2_diag": {
+                "macro_recall": 0.8033,
+                "alexander_chekhov": 0.75,
+                "bilibin": 0.8,
+                "chehov": 0.6
+              }
+            },
+            "mid": {
+              "E5_classic_ens": {
+                "macro_recall": 0.5733,
+                "alexander_chekhov": 0,
+                "bilibin": 0.2,
+                "chehov": 0.7667,
+                "perm_p": 0.001
+              },
+              "N1_ruroberta_v2_diag": {
+                "macro_recall": 0.7817,
+                "alexander_chekhov": 0.875,
+                "bilibin": 0.6,
+                "chehov": 0.4667
+              },
+              "N2_rubert_v2_diag": {
+                "macro_recall": 0.8017,
+                "alexander_chekhov": 0.875,
+                "bilibin": 0.6,
+                "chehov": 0.5667
+              }
+            },
+            "end": {
+              "E5_classic_ens": {
+                "macro_recall": 0.8067,
+                "alexander_chekhov": 0.5,
+                "bilibin": 0.8,
+                "chehov": 0.9,
+                "perm_p": 0.001
+              },
+              "N1_ruroberta_v2_diag": {
+                "macro_recall": 0.81,
+                "alexander_chekhov": 0.75,
+                "bilibin": 1,
+                "chehov": 0.4667
+              },
+              "N2_rubert_v2_diag": {
+                "macro_recall": 0.6983,
+                "alexander_chekhov": 0.625,
+                "bilibin": 0.6,
+                "chehov": 0.4667
+              }
+            }
+          },
+          "openSetNCal": 17
+        },
+        "vremyaEpokha": {
+          "panelCounts": {
+            "f_dostoevsky": 15,
+            "grigoryev": 15,
+            "strakhov": 9
+          },
+          "lobo": {
+            "E1_fw_only": {
+              "macro_recall": 0.8741,
+              "perm_p": 0.0005
+            },
+            "E2_delta_cos": {
+              "macro_recall": 0.9111,
+              "perm_p": 0.0005
+            },
+            "E3_clr_whiten": {
+              "macro_recall": 0.9556,
+              "perm_p": 0.0005
+            },
+            "E4_char_svm": {
+              "macro_recall": 0.9778,
+              "perm_p": 0.0005
+            },
+            "E5_classic_ens": {
+              "macro_recall": 0.9556,
+              "perm_p": 0.0005
+            }
+          },
+          "openSet": {
+            "n_cal_unk": 30,
+            "tau_a005": 6.9589,
+            "neg_holdout_fpr_a005": {
+              "fp": 1,
+              "total": 20,
+              "rate": 0.05
+            }
+          }
+        }
+      }
     }
   },
   "sources": [
@@ -124,6 +381,10 @@
       "sha256": "38e9b9aacefec081b09340f26e762965dbfdeda7d6452cbc5c090924f06aa168"
     },
     {
+      "path": "docs/cases/kolokol_openset_v2.json",
+      "sha256": "8f98f777c0a0030235e1d0fbae031900ccabb01acaa2a0d70c47185c61453181"
+    },
+    {
       "path": "docs/cases/nekrasov_panaeva.json",
       "sha256": "a161c6f8cae0971ffc2b0ca1c61fe056a2af689168f6868011db588a4e1caade"
     },
@@ -132,8 +393,16 @@
       "sha256": "d23032f6a5cc826510222208a671922e985da4e1b3417ef4bfd10acdde513e7e"
     },
     {
+      "path": "docs/cases/oskolki_short_transfer.json",
+      "sha256": "93f383660d785ed4618220380a47c7c993a0346b8c88847ee037f84814f5197b"
+    },
+    {
       "path": "docs/cases/sovremennik.json",
       "sha256": "a68d6da5958dc4f029a8031f6030c2ab5fef620540285cec42f364921acac717"
+    },
+    {
+      "path": "docs/cases/vremya_epokha_feasibility.json",
+      "sha256": "25226f1d0ebb854eb794c7d26e601fbb892cf78d9c8f7b92d72034a0b79763d5"
     },
     {
       "path": "docs/cases/work_balanced_audit/custom/kolokol_herzen_ogaryov.work_balanced.json",

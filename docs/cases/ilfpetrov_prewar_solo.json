@@ -1,0 +1,200 @@
+{
+  "schema": "stylo.case_study.ilfpetrov_prewar_solo.v2",
+  "case": "ilfpetrov_prewar_solo",
+  "title": "Ильф и Петров: довоенная сольная проза (1923–1932), справедливый сатирический регистр и редакция «12 стульев» 1928 года",
+  "status": "completed_exploratory_hardened",
+  "hypothesis": "Разделяются ли сольные руки Ильфа и Петрова в одном довоенном сатирическом регистре (без военного конфаунда), как на них ложится дилогия, и скрыт ли в журнальной редакции «12 стульев» 1928 года («30 дней») булгаковский слой?",
+  "verdict": "supported_coauthorship_bulgakov_refuted",
+  "confidence": "high_within_same_register",
+  "summary": "Впервые в проекте сольные довоенные фельетоны Ильфа (43 текста, 1923–1929) и Петрова (30 текстов, 1925–1932) уверенно разделяются внутри одного сатирического жанра (E1_fw 0.807, E2_delta 0.840, E3_clr 0.827, E4_svm 0.854, E5 0.835; все p=0.0005), и разделение переживает выравнивание длины на 400w окнах (CLR 0.834 vs длина 0.562) и удаление всей пунктуации (pure-letter CLR 0.827). При проекции дилогии на чистые сольные руки служебные слова сидят ровно 50/50 (−0.0002/+0.0002), а конформный open-set воздерживается от выбора одного соавтора (p=0.516–0.645). В 3-стороннем тесте чисто сольных текстов (Ильф vs Петров vs фельетоны Булгакова, без совместных работ дуэта в обучении) 27 канонических глав «12 стульев» делятся 13 Ильф / 14 Петров / 0 Булгаков (E5), а на справедливой 6-авторской сатирической панели дуэт берёт 26/27 (E5) и 27/27 (SVM) при 0/27 у Булгакова. В 52 окнах (24 932 слова) вырезанных фрагментов редакции 1928 года Булгакову достаётся 0/52 окон (E5 и SVM).",
+  "data_status": "Агрегированный машинный отчёт без сырых текстов. Исходные тексты скачивались из открытых библиотек (Викитека, lib.ru) исключительно во временный игнорируемый каталог. Антиутечка 8-грамм: 3 пересечения автоматически исключены до обучения.",
+  "meta": {
+    "targets": [
+      {
+        "id": "12chairs_30dney_1928",
+        "label": "«12 стульев» (ред. 1928, «30 дней»)",
+        "words": 75104,
+        "sha256": "55804db2d4f69bb25957a567e5ee3d839d130eb1efc652e04c3ba61d7477844d"
+      },
+      {
+        "id": "12chairs_canonical",
+        "label": "«12 стульев» (каноническая ред., 27 глав)",
+        "words": 54078,
+        "sha256": "4a35d022213da4f717966eb7a29a25d15be271cc648595f561bbe6ad56690441"
+      },
+      {
+        "id": "golden_calf",
+        "label": "«Золотой телёнок»",
+        "words": 52754,
+        "sha256": "6d5b3625788685649220ea2fe44be977bb406e10fe2ac0f78b61b498874bfd03"
+      }
+    ],
+    "n_canon_chapters": 27,
+    "purged_8gram_hits": 3,
+    "solo_counts": {
+      "ilf_solo_1923_1929": {
+        "works": 43,
+        "words": 29724
+      },
+      "petrov_solo_1925_1932": {
+        "works": 30,
+        "words": 22562
+      }
+    },
+    "pool_counts": {
+      "ip_fiction": 33,
+      "bulg_fict": 19,
+      "bulg_feuil_used": 40,
+      "ilf_solo": 43,
+      "pet_solo": 30
+    },
+    "open_set_author_disjoint": {
+      "cohort_authors": ["buhov", "platonov"],
+      "n_cohort": 24,
+      "cal_authors": ["zamyatin", "bunin"],
+      "n_cal": 30,
+      "neg_holdout_authors": ["doroshevich", "sasha_chernyj"],
+      "n_neg_holdout": 30
+    }
+  },
+  "same_register_solo": {
+    "length_only_loo_macro_recall": 0.5624,
+    "lobo_masked": {
+      "E1_fw_only": {"macro_recall": 0.807, "perm_p": 0.0005},
+      "E2_delta_cos": {"macro_recall": 0.8403, "perm_p": 0.0005},
+      "E3_clr_whiten": {"macro_recall": 0.8271, "perm_p": 0.0005},
+      "E4_char_svm": {"macro_recall": 0.8535, "perm_p": 0.0005},
+      "E5_classic_ens": {"macro_recall": 0.8353, "perm_p": 0.0005},
+      "N1_ruroberta_v2_diag": {"macro_recall": 0.8287, "ilf_recall": 0.7907, "petrov_recall": 0.8667},
+      "N2_rubert_v2_diag": {"macro_recall": 0.8287, "ilf_recall": 0.7907, "petrov_recall": 0.8667}
+    },
+    "lobo_length_matched_400w_masked": {
+      "E1_fw_only": {"macro_recall": 0.7954, "perm_p": 0.0005},
+      "E2_delta_cos": {"macro_recall": 0.7853, "perm_p": 0.0005},
+      "E3_clr_whiten": {"macro_recall": 0.8337, "perm_p": 0.0005},
+      "E4_char_svm": {"macro_recall": 0.8085, "perm_p": 0.0005},
+      "E5_classic_ens": {"macro_recall": 0.8186, "perm_p": 0.0005}
+    },
+    "lobo_pure_letters": {
+      "E1_fw_only": {"macro_recall": 0.807, "perm_p": 0.0005},
+      "E2_delta_cos": {"macro_recall": 0.8403, "perm_p": 0.0005},
+      "E3_clr_whiten": {"macro_recall": 0.8271, "perm_p": 0.0005},
+      "E4_char_svm": {"macro_recall": 0.8418, "perm_p": 0.0005},
+      "E5_classic_ens": {"macro_recall": 0.8236, "perm_p": 0.0005}
+    },
+    "novels_fw_balance": {
+      "12chairs_30dney_1928": {"ilf_solo": 0.0012, "petrov_solo": -0.0012},
+      "12chairs_canonical": {"ilf_solo": -0.0002, "petrov_solo": 0.0002},
+      "golden_calf": {"ilf_solo": -0.0006, "petrov_solo": 0.0006}
+    },
+    "novels_conformal_open_set": {
+      "neg_holdout_fpr_a005": {"fp": 0, "total": 30},
+      "targets": [
+        {"id": "12chairs_30dney_1928", "ilf_snorm": 1.201, "petrov_snorm": 1.876, "p_conformal": 0.5161, "accept_a005": false},
+        {"id": "12chairs_canonical", "ilf_snorm": 1.205, "petrov_snorm": 1.927, "p_conformal": 0.5161, "accept_a005": false},
+        {"id": "golden_calf", "ilf_snorm": 1.197, "petrov_snorm": 1.792, "p_conformal": 0.6452, "accept_a005": false}
+      ]
+    },
+    "chapter_27_binary_winners": {
+      "E1_fw_only": {"ilf_solo": 10, "petrov_solo": 17},
+      "E2_delta_cos": {"ilf_solo": 6, "petrov_solo": 21},
+      "E3_clr_whiten": {"ilf_solo": 2, "petrov_solo": 25},
+      "E4b_char_cos": {"ilf_solo": 15, "petrov_solo": 12},
+      "E5_classic_ens": {"ilf_solo": 7, "petrov_solo": 20}
+    }
+  },
+  "pure_solo_3way_1922_1932": {
+    "note": "Обучение строго на сольных текстах без единого совместного произведения Ильфа и Петрова: 43 Ильф (1923–1929) vs 30 Петров (1925–1932) vs 40 фельетонов Булгакова (1922–1926).",
+    "lobo_masked": {
+      "E1_fw_only": {"macro_recall": 0.6025, "perm_p": 0.0005},
+      "E2_delta_cos": {"macro_recall": 0.6729, "perm_p": 0.0005},
+      "E3_clr_whiten": {"macro_recall": 0.7447, "perm_p": 0.0005},
+      "E4_char_svm": {"macro_recall": 0.8091, "perm_p": 0.0005},
+      "E5_classic_ens": {"macro_recall": 0.7507, "perm_p": 0.0005}
+    },
+    "whole_novels_E5": {
+      "12chairs_30dney_1928": {"ilf_solo": 0.6866, "petrov_solo": 0.5078, "bulgakov_feuilleton": -1.1944},
+      "12chairs_canonical": {"ilf_solo": 0.7541, "petrov_solo": 0.3083, "bulgakov_feuilleton": -1.0624},
+      "golden_calf": {"ilf_solo": 0.8401, "petrov_solo": 0.5033, "bulgakov_feuilleton": -1.3434}
+    },
+    "chapter_27_winners_masked": {
+      "E1_fw_only": {"ilf_solo": 13, "petrov_solo": 11, "bulgakov_feuilleton": 3},
+      "E2_delta_cos": {"ilf_solo": 14, "petrov_solo": 13, "bulgakov_feuilleton": 0},
+      "E3_clr_whiten": {"ilf_solo": 7, "petrov_solo": 18, "bulgakov_feuilleton": 2},
+      "E4_char_svm": {"ilf_solo": 13, "petrov_solo": 13, "bulgakov_feuilleton": 1},
+      "E5_classic_ens": {"ilf_solo": 13, "petrov_solo": 14, "bulgakov_feuilleton": 0}
+    }
+  },
+  "fair_fiction_6author": {
+    "candidates": ["ilf_petrov_fiction", "bulgakov_fiction", "averchenko", "teffi", "tolstoj_an", "babel"],
+    "lobo_masked": {
+      "E1_fw_only": {"macro_recall": 0.7254, "perm_p": 0.0005},
+      "E2_delta_cos": {"macro_recall": 0.7784, "perm_p": 0.0005},
+      "E3_clr_whiten": {"macro_recall": 0.8195, "perm_p": 0.0005},
+      "E4_char_svm": {"macro_recall": 0.9084, "perm_p": 0.0005},
+      "E5_classic_ens": {"macro_recall": 0.8987, "perm_p": 0.0005}
+    },
+    "neg_holdout_author_disjoint_fpr_a005": {"fp": 0, "total": 30, "rate": 0.0},
+    "chapter_27_winners_masked": {
+      "E1_fw_only": {"ilf_petrov_fiction": 15, "tolstoj_an": 4, "babel": 3, "averchenko": 3, "bulgakov_fiction": 2, "teffi": 0},
+      "E2_delta_cos": {"ilf_petrov_fiction": 21, "bulgakov_fiction": 3, "tolstoj_an": 1, "teffi": 1, "babel": 1, "averchenko": 0},
+      "E3_clr_whiten": {"ilf_petrov_fiction": 22, "babel": 2, "averchenko": 2, "tolstoj_an": 1, "bulgakov_fiction": 0, "teffi": 0},
+      "E4_char_svm": {"ilf_petrov_fiction": 27, "bulgakov_fiction": 0, "averchenko": 0, "teffi": 0, "tolstoj_an": 0, "babel": 0},
+      "E5_classic_ens": {"ilf_petrov_fiction": 26, "teffi": 1, "bulgakov_fiction": 0, "averchenko": 0, "tolstoj_an": 0, "babel": 0}
+    }
+  },
+  "edition_1928_vs_canon_diff": {
+    "n_cut_paragraphs": 788,
+    "cut_words": 24932,
+    "n_stable_paragraphs": 1032,
+    "stable_words": 32016,
+    "self_similarity_cut_vs_stable_masked": {
+      "E1_fw_only": 0.2041,
+      "E2_delta_cos": 0.4405,
+      "E3_clr_whiten": 0.3588,
+      "E4b_char_cos": 0.7625
+    },
+    "n_cut_500w_windows": 52,
+    "cut_500w_winners_E5_masked": {
+      "ilf_petrov_fiction": 22,
+      "babel": 22,
+      "averchenko": 5,
+      "teffi": 2,
+      "tolstoj_an": 1,
+      "bulgakov_fiction": 0
+    },
+    "cut_500w_winners_SVM_masked": {
+      "ilf_petrov_fiction": 21,
+      "babel": 27,
+      "averchenko": 3,
+      "teffi": 1,
+      "tolstoj_an": 0,
+      "bulgakov_fiction": 0
+    }
+  },
+  "caveats": [
+    "Статус исследования — поисковый (exploratory) с воспроизводимым кодом и фиксированными контрольными суммами, без предрегистрации с запечатанной целью.",
+    "В бинарной проекции 27 глав на сольные руки без третьего кандидата лексические каналы (Delta/CLR) слегка сдвигаются к Петрову (21/27 и 25/27), тогда как служебные слова на целых романах сбалансированы ровно 50/50 (−0.0002/+0.0002), а в 3-сторонней панели 27 глав делятся 13 Ильф / 14 Петров. Окончательно «разделить страницы» дилогии между соавторами нельзя — текст работает как слитый совместный голос.",
+    "В 52 коротких окнах (по 500 слов) вырезанных фрагментов 1928 года половина окон тянется к одесской сатире Бабеля (22/52) и половина к Ильфу–Петрову (22/52), при полном нуле у Булгакова (0/52) — это демонстрирует влияние общего южнорусского/одесского сатирического регистра на коротких окнах.",
+    "Невыровненный по жанру якорь (если подать вместо сатирической прозы дуэта только газетные очерки 1930-х годов) даёт сильное ложное смещение в сторону романов Булгакова — это методический урок о необходимости жанрового и длиннотного выравнивания."
+  ],
+  "sources": [
+    {
+      "cite": "И. Ильф, сольные рассказы и фельетоны 1923–1929 гг. (43 текста, 29 724 слова) — Викитека",
+      "url": "https://ru.wikisource.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F:%D0%9F%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F_%D0%98%D0%BB%D1%8C%D0%B8_%D0%98%D0%BB%D1%8C%D1%84%D0%B0"
+    },
+    {
+      "cite": "Е. Петров, довоенные сольные рассказы и фельетоны 1925–1932 гг. (30 текстов, 22 562 слова, вкл. «Смехач») — Викитека",
+      "url": "https://ru.wikisource.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F:%D0%9F%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F_%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D1%8F_%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B0"
+    },
+    {
+      "cite": "И. Ильф и Е. Петров, «Двенадцать стульев» (ред. 1928 «30 дней» и канон), «Золотой телёнок», «Светлая личность» (1928), «1001 день» (1929), рассказы и фельетоны — Викитека и lib.ru/ILFPETROV",
+      "url": "http://lib.ru/ILFPETROV/"
+    },
+    {
+      "cite": "М. А. Булгаков, фельетоны «Гудка» 1922–1926 гг. и художественная проза — Викитека и lib.ru/BULGAKOW",
+      "url": "http://lib.ru/BULGAKOW/"
+    }
+  ],
+  "analysis_command": "colab exec -s pub1 --timeout 0 -f local/agy-research/20261214-0300-publication/run_vm1_ageev_and_ilfpetrov.py"
+}
