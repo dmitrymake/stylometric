@@ -16,7 +16,7 @@ const ORIGIN = "https://stylometry.russkiykod.com";
 const OG_IMAGE = `${ORIGIN}/og-cover.png`;
 const REPO_URL = "https://github.com/dmitrymake/stylometric";
 const PUBLISHED_DATE = "2026-07-07";
-const MODIFIED_DATE = "2026-12-14";
+const MODIFIED_DATE = "2026-12-15";
 
 const siteRoot = fileURLToPath(new URL("..", import.meta.url));
 const distDir = path.join(siteRoot, "dist");

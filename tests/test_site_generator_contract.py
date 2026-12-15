@@ -204,7 +204,7 @@ def test_reader_downloads_contain_the_displayed_aggregates_and_bind_sources():
     data = json.loads((ROOT / 'site/src/generated/site-data.json').read_text())
     registry = json.loads((ROOT / 'site/src/generated/manifest.json').read_text())
     bound_sources = {row['path']: row['sha256'] for row in registry['sources']}
-    assert set(data['caseDownloads']) == {'sholokhov', 'ilfpetrov', 'nikolai', 'hohol', 'ageev', 'controls'}
+    assert set(data['caseDownloads']) == {'sholokhov', 'ilfpetrov', 'nikolai', 'hohol', 'ageev', 'verse', 'controls'}
     for chapter, descriptor in data['caseDownloads'].items():
         payload = json.loads((ROOT / 'site/public' / descriptor['publicArtifact']).read_text())
         assert payload['schema'] == 'stylo.reader-data.v1'
@@ -212,6 +212,16 @@ def test_reader_downloads_contain_the_displayed_aggregates_and_bind_sources():
         assert payload['datasets'] == {key: data[key] for key in descriptor['keys']}
         assert payload['sources']
         assert all(bound_sources[row['path']] == row['sha256'] for row in payload['sources'])
+
+
+def test_verse_rhythm_site_data_matches_audited_source():
+    source = json.loads((ROOT / 'docs/cases/verse_gasparov_taranovsky_v3_3.json').read_text(encoding='utf-8'))
+    verse = json.loads((ROOT / 'site/src/generated/site-data.json').read_text(encoding='utf-8'))['verseRhythm']
+    assert verse['epistemicStatus'] == source['epistemic_status']
+    assert verse['corpus'] == source['corpus']
+    assert verse['h2'] == source['H2_additive']
+    assert verse['h0Prime'] == source['H0_prime_reml']
+    assert len(verse['poets']) == source['corpus']['qualifying_poets_K'] == 20
 
 
 def test_provenance_rejects_forged_reader_download_with_updated_file_digest(tmp_path):

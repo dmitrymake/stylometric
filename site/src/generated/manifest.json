@@ -2,7 +2,7 @@
   "schema": "stylo.site_generation_provenance.v2",
   "generator": {
     "path": "scripts/gen-site-data.mjs",
-    "sha256": "7219508c720db9e9eced19e9db7734eacc07d4d0da3bf5e0c0b67dc319e2bb19"
+    "sha256": "85045c20f725032629ce7b91544ac518009026bc3ce52da8b6a4923342b59f6a"
   },
   "sources": [
     {
@@ -144,6 +144,10 @@
     {
       "path": "docs/cases/taras_hardened/target_manifest.json",
       "sha256": "9d8bee20c6add053d434f56abe51443cb62bdb0da673a8a312b647d3193272da"
+    },
+    {
+      "path": "docs/cases/verse_gasparov_taranovsky_v3_3.json",
+      "sha256": "1eaca9a6b5d6a79f945153ac0df5cd0d51c0966df684b4d8a49c9dab399a67e9"
     },
     {
       "path": "docs/cases/vremya_epokha_feasibility.json",
@@ -429,7 +433,7 @@
   "outputs": [
     {
       "path": "site/src/generated/site-data.json",
-      "sha256": "8713adc7b75035f2ffead02d37f3c7d29173ac689296c8e45216f729eb65f9ab"
+      "sha256": "856771b268f66b7dc19b2b29c634e59a25b40dbd4e2feed32bfaa86d066b17f5"
     },
     {
       "path": "site/public/measurement/topic-validity-aggregate.json",
@@ -470,6 +474,10 @@
     {
       "path": "site/public/evidence/ageev.json",
       "sha256": "b747f8697b1ae7ac875921ac277b3eeced9e747f8edcae2cd9f8bcd5ee51545d"
+    },
+    {
+      "path": "site/public/evidence/verse.json",
+      "sha256": "31aa9884f4bab12765751dfe86cf7e4072bbcbb8015ba72e5ecf98bea981f624"
     },
     {
       "path": "site/public/evidence/controls.json",
@@ -811,6 +819,13 @@
       "note": "«Роман с кокаином» (1934): 8-авторская очищенная панель, конформный open-set, 18 блоков по 2500 слов vs «Паршивый народ» и pure-letter контроль"
     },
     {
+      "key": "verseRhythm",
+      "sources": [
+        "docs/cases/verse_gasparov_taranovsky_v3_3.json"
+      ],
+      "note": "ритм русского Я4 XIX века (20 поэтов, 199 единиц, 44 952 строки): калибровка Тарановского, S1_v3, G_S5, пограничный H0′, H1/H2/H3 после холодного аудита"
+    },
+    {
       "key": "repro",
       "sources": [
         "docs/repro_gates.json"
@@ -855,6 +870,7 @@
         "docs/cases/taras_hardened/reports/delta_replication.json",
         "docs/cases/taras_hardened/reports/extraction_audit.json",
         "docs/cases/taras_hardened/target_manifest.json",
+        "docs/cases/verse_gasparov_taranovsky_v3_3.json",
         "docs/cases/vremya_epokha_feasibility.json",
         "docs/cases/work_balanced_audit/custom/kolokol_herzen_ogaryov.work_balanced.json",
         "docs/cases/work_balanced_audit/custom/nekrasov_panaeva.work_balanced.json",

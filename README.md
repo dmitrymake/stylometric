@@ -99,6 +99,7 @@ npm run build
 Машинные результаты в `docs/` и `research/evidence/` нужны для воспроизведения чисел сайта:
 [агрегат сравнения](research/evidence/topic_validity_lobo_v1/aggregate.json),
 [парная сводка](research/evidence/topic_validity_lobo_v1/paired_summary.json),
+[ритм русского Я4 (v3.3)](docs/cases/verse_gasparov_taranovsky_v3_3.json),
 [научные ограничения](research/governance/status_ledger.json).
 
 Корпуса, модели, кэши, черновики, планы и рабочие отчёты хранятся локально и не входят в Git.

@@ -1347,6 +1347,34 @@ track(
   "«Роман с кокаином» (1934): 8-авторская очищенная панель, конформный open-set, 18 блоков по 2500 слов vs «Паршивый народ» и pure-letter контроль"
 );
 
+// ── Ритм русского Я4 XIX века (Гаспаров–Тарановский, Track 3 v3.3, холодный аудит) — docs/cases/verse_gasparov_taranovsky_v3_3.json ──
+const verseSrc = load("cases/verse_gasparov_taranovsky_v3_3.json");
+const verseRhythm = {
+  title: verseSrc.title,
+  epistemicStatus: verseSrc.epistemic_status,
+  epistemicStatusRu: verseSrc.epistemic_status_ru,
+  convention: verseSrc.monosyllable_convention,
+  formsNote: verseSrc.taranovsky_forms_note,
+  integrity: verseSrc.integrity,
+  corpus: verseSrc.corpus,
+  gS0: verseSrc.G_S0_calibration,
+  gS1: verseSrc.G_S1_fresh_400,
+  gS5: verseSrc.G_S5_transcriptions,
+  h0Prime: verseSrc.H0_prime_reml,
+  h1: verseSrc.H1_pure_rhythm,
+  h2: verseSrc.H2_additive,
+  h3: verseSrc.H3_conditional_independence,
+  wBaseline: verseSrc.W_prose_baseline_exploratory,
+  poets: verseSrc.poets,
+  caveats: verseSrc.caveats,
+  sources: verseSrc.sources,
+};
+track(
+  "verseRhythm",
+  ["docs/cases/verse_gasparov_taranovsky_v3_3.json"],
+  "ритм русского Я4 XIX века (20 поэтов, 199 единиц, 44 952 строки): калибровка Тарановского, S1_v3, G_S5, пограничный H0′, H1/H2/H3 после холодного аудита"
+);
+
 // ── воспроизводимость gate-кейсов: перепрогон бит-в-бит — docs/repro_gates.json ──
 const rg = load("repro_gates.json");
 const rgLongest = rg.gates.slice().sort((a, b) => b.seconds - a.seconds)[0];
@@ -1357,7 +1385,7 @@ const repro = {
 };
 track("repro", ["docs/repro_gates.json"], "перепрогон gate-кейсов бит-в-бит + самый долгий gate");
 
-const data = { corpus, headline, models, channels, authorRecall, confusions, segment, loboStrict, ccat50, disputed, tomsk, benchPd, sholokhovThematic, ilfHeterogeneity, dynastyPanel, scribe, accession, sholokhovManuscript, nikolaiCrossreg, consistency, prozaBench, multihands, ilfPetrov, cases, rigor, nikolaiCase, nikolaiCats, limits, tarasCase, ageevCase, repro, measurement, publication };
+const data = { corpus, headline, models, channels, authorRecall, confusions, segment, loboStrict, ccat50, disputed, tomsk, benchPd, sholokhovThematic, ilfHeterogeneity, dynastyPanel, scribe, accession, sholokhovManuscript, nikolaiCrossreg, consistency, prozaBench, multihands, ilfPetrov, cases, rigor, nikolaiCase, nikolaiCats, limits, tarasCase, ageevCase, verseRhythm, repro, measurement, publication };
 // Reader downloads contain only the aggregates already selected for the site.
 // Raw report files and corpus texts are never copied into public/.
 const caseDefinitions = {
@@ -1366,6 +1394,7 @@ const caseDefinitions = {
   nikolai: { title: "Дневник Николая II: данные сравнений", keys: ["nikolaiCrossreg", "nikolaiCase", "nikolaiCats", "dynastyPanel", "scribe", "accession"] },
   hohol: { title: "«Тарас Бульба»: данные сравнений и контрольные суммы", keys: ["tarasCase"] },
   ageev: { title: "«Роман с кокаином»: данные сравнений и контрольных проверок", keys: ["ageevCase"] },
+  verse: { title: "Ритм русского Я4 (Гаспаров–Тарановский): сводные данные и проверки", keys: ["verseRhythm"] },
   controls: { title: "Контрольные панели: показатели и условия сравнения", keys: ["limits"] },
 };
 data.caseDownloads = Object.fromEntries(Object.entries(caseDefinitions).map(([id, { title, keys }]) => [id, {

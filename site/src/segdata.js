@@ -17,6 +17,9 @@ export const TARAS = D.tarasCase;
 // Кейс «Роман с кокаином» (1934): М. Агеев (Марк Леви) vs В. Набоков.
 export const AGEEV = D.ageevCase;
 
+// Исследование ритмики русского Я4 XIX века (Гаспаров–Тарановский, Track 3 v3.3).
+export const VERSE = D.verseRhythm;
+
 // Воспроизводимость gate-кейсов: перепрогон бит-в-бит (docs/repro_gates.json через генератор).
 export const REPRO = D.repro;
 
